@@ -73,7 +73,7 @@ export default async function NewsArticlePage({ params }: { params: Params }) {
           </span>
         </div>
 
-        <h1 className="mt-6 max-w-4xl font-serif text-[clamp(2.4rem,4.5vw,3.75rem)] font-normal leading-[1.12] text-ink">
+        <h1 className="mt-6 max-w-4xl font-serif text-[clamp(2rem,3.2vw,2.618rem)] font-normal leading-[1.12] text-ink">
           <span className="enter-line block">{copy.title}</span>
         </h1>
 
@@ -105,7 +105,7 @@ export default async function NewsArticlePage({ params }: { params: Params }) {
             {copy.sections.map((section, idx) => (
               <section key={idx} data-reveal="up" style={stagger(idx)} className="space-y-6">
                 {section.heading && (
-                  <h2 className="font-serif text-[clamp(1.75rem,2.8vw,2.25rem)] font-normal text-ink">{section.heading}</h2>
+                  <h2 className="font-serif text-[clamp(1.435rem,2.1vw,1.825rem)] font-normal text-ink">{section.heading}</h2>
                 )}
 
                 {section.paragraphs.map((para, pIdx) => (
@@ -169,7 +169,7 @@ export default async function NewsArticlePage({ params }: { params: Params }) {
                 {t.hero.eyebrow}
               </p>
             </div>
-            <h2 id="related-stories-title" className="mt-3 font-serif text-[clamp(2rem,3.5vw,2.8rem)] font-normal text-ink">
+            <h2 id="related-stories-title" className="mt-3 font-serif text-[clamp(1.825rem,2.6vw,2.322rem)] font-normal text-ink">
               {t.relatedTitle}
             </h2>
 

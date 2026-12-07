@@ -33,8 +33,8 @@ export function Discover({ locale }: { locale: Locale }) {
             </div>
 
             <div className="relative -mt-14 ms-4 me-4 rounded-card bg-canvas p-7 shadow-card sm:-mt-20 sm:ms-auto sm:me-0 sm:w-[22.5rem] sm:p-8 lg:absolute lg:-end-3 lg:top-[13%] lg:mt-0 lg:flex lg:w-[38%] lg:min-w-[20rem] lg:flex-col lg:justify-center lg:rounded-card lg:p-9">
-              <p className="text-caption font-semibold tracking-[0.06em] text-red-primary uppercase rtl:tracking-normal">{ar ? "مشروع جديد — صعيد مصر" : "New project — Upper Egypt"}</p>
-              <h3 className="mt-3 font-serif text-[2rem] leading-tight text-ink">{project.name}</h3>
+              <p className="text-caption font-semibold tracking-[0.06em] text-red-primary uppercase rtl:tracking-normal">{ar ? "مشروع جديد — سوهاج الجديدة" : "New project — New Sohag"}</p>
+              <h3 className="mt-3 font-serif text-title-xl leading-tight text-ink">{project.name}</h3>
               <p className="mt-3 text-body-sm leading-golden text-muted">{copy.summary}</p>
               <Link href={rawasinHref("rawasin", locale)} className="group mt-5 inline-flex items-center gap-3 text-body-sm font-semibold text-ink transition-colors hover:text-red-primary">
                 {ar ? "استكشف رواسين" : "Explore Rawasin"}
@@ -49,7 +49,7 @@ export function Discover({ locale }: { locale: Locale }) {
               <span aria-hidden className="h-[3px] w-7 rounded-full bg-red-primary" />
               {ar ? "اكتشف داما" : "Explore DAMA"}
             </p>
-            <h2 id="discover-title" className="mt-4 font-serif text-[clamp(2.5rem,4vw,4.6rem)] leading-[1.05] lg:whitespace-nowrap text-ink">
+            <h2 id="discover-title" className="mt-4 font-serif text-[clamp(2rem,3.2vw,2.618rem)] leading-[1.05] lg:whitespace-nowrap text-ink">
               {ar ? "مجتمعات صُممت" : "Places made for"}
               <span className="block italic text-red-primary">{ar ? "للحياة." : "living."}</span>
             </h2>
@@ -68,12 +68,12 @@ export function Discover({ locale }: { locale: Locale }) {
           {entries.map(({ to, title, body, Icon }, i) => (
             <li key={to}>
               <Link href={`${base}/${to}`} className="group flex h-full flex-col rounded-card border border-border bg-canvas px-7 py-6 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-red-primary/40">
-                <span className="text-small font-medium text-red-primary" dir="ltr">0{i + 1} / DAMA</span>
+                <span className="text-small font-medium text-red-primary" dir="ltr">0{i + 1}</span>
                 <div className="mt-5 flex items-center gap-5">
                   <Icon aria-hidden className="size-12 shrink-0 text-bronze" strokeWidth={1.2} />
                   <span aria-hidden className="h-14 w-px shrink-0 bg-ink/10" />
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-serif text-[1.4rem] leading-tight text-ink">{title}</h3>
+                    <h3 className="font-serif text-title-sm leading-tight text-ink">{title}</h3>
                     <p className="mt-1.5 text-body-sm leading-golden text-muted">{body}</p>
                   </div>
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-ink/25 text-ink transition-colors group-hover:border-red-primary group-hover:text-red-primary">

@@ -25,10 +25,10 @@ export function ProjectHubHero({ project, locale }: { project: Project; locale: 
             <span className="h-[2px] w-6 bg-red-light" aria-hidden />
             <p className="text-small font-semibold tracking-[0.16em] uppercase rtl:tracking-normal">{project.copy[locale].location}</p>
           </div>
-          <h1 id="project-hub-title" className="enter-line mt-5 font-display text-[clamp(3rem,7vw,7rem)] font-normal leading-[0.98] tracking-tight text-white" style={{ animationDelay: "200ms" }}>
+          <h1 id="project-hub-title" className="enter-line mt-5 font-display text-[clamp(2rem,3.2vw,2.618rem)] font-normal leading-[0.98] tracking-tight text-white" style={{ animationDelay: "200ms" }}>
             {project.name}
           </h1>
-          <p className="enter-up mt-4 max-w-xl font-display text-[clamp(1.25rem,2.2vw,2rem)] italic leading-snug text-white/90" style={{ animationDelay: "400ms" }}>
+          <p className="enter-up mt-4 max-w-xl font-display text-[clamp(1.435rem,2.1vw,1.825rem)] italic leading-snug text-white/90" style={{ animationDelay: "400ms" }}>
             {project.hubHero.tagline[locale]}
           </p>
           <div className="enter-up mt-9 flex flex-wrap gap-3" style={{ animationDelay: "550ms" }}>

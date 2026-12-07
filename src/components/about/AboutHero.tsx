@@ -35,7 +35,7 @@ export function AboutHero({ dict }: { dict: Dictionary }) {
             <span className="h-[2px] w-6 bg-red-primary" aria-hidden />
           </div>
 
-          <Lines as="h1" id="about-hero-title" mode="enter" lines={t.titleLines} className="mt-6 font-display text-[clamp(2.6rem,4.1vw,4.6rem)] font-normal leading-[1.08] tracking-tight text-ink" />
+          <Lines as="h1" id="about-hero-title" mode="enter" lines={t.titleLines} className="mt-6 font-display text-[clamp(2rem,3.2vw,2.618rem)] font-normal leading-[1.08] tracking-tight text-ink" />
 
           <p className="enter-up mt-6 max-w-[34rem] text-body leading-golden text-muted sm:text-lead" style={{ animationDelay: "450ms" }}>
             {t.body}

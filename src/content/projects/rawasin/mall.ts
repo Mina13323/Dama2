@@ -120,7 +120,6 @@ export interface MallCopy {
     scheduleArea: string;
     scheduleEmpty: string;
     schedulePending: string;
-    sourceNote: string;
     list: Floor[];
   };
   unitTypes: {
@@ -154,7 +153,6 @@ export interface MallCopy {
     logoNote: string;
   };
   cta: { eyebrow: string; titleLines: string[]; body: string; primary: string; secondary: string };
-  source: { label: string; body: string };
   nav: { label: string; items: { id: string; label: string }[] };
 }
 
@@ -476,7 +474,6 @@ const en: MallCopy = {
     scheduleEmpty: "No individual unit rows have been published for this level.",
     schedulePending:
       "Unit numbers and individual areas are printed on the original floor plan. They will be transcribed exactly once the brochure source file is available — they are not estimated here.",
-    sourceNote: "Source: Rawasin Mall brochure. Areas are reproduced exactly as published; no values are rounded.",
     list: [
       {
         id: "basement",
@@ -683,10 +680,6 @@ const en: MallCopy = {
     primary: "Contact Our Team",
     secondary: "Back to Rawasin",
   },
-  source: {
-    label: "Content source",
-    body: "All confirmed facts on this page come from the official Rawasin Mall brochure. Proposed headlines and supporting website copy are draft marketing text and remain subject to DAMA's brand approval.",
-  },
   nav: {
     label: "On this page",
     items: [
@@ -821,7 +814,6 @@ const ar: MallCopy = {
     scheduleArea: "المساحة",
     scheduleEmpty: "لا توجد وحدات فردية منشورة لهذا الدور.",
     schedulePending: "بيانات الوحدات قيد التحديث.",
-    sourceNote: "المصدر: كتيّب مول رواسين الرسمي. جميع المساحات مطابقة للمخططات المعتمدة دون تقريب.",
     list: [
       {
         id: "basement",
@@ -1026,10 +1018,6 @@ const ar: MallCopy = {
     primary: "تواصل مع فريقنا",
     secondary: "العودة إلى رواسين",
   },
-  source: {
-    label: "مصدر المحتوى",
-    body: "جميع الحقائق المؤكدة في هذه الصفحة مستقاة من كتيّب مول رواسين الرسمي. العناوين والنصوص التسويقية المقترحة هي مسودات خاضعة لاعتماد الهوية الرسمية من داما.",
-  },
   nav: {
     label: "في هذه الصفحة",
     items: [
@@ -1059,4 +1047,4 @@ export const mallImages = {
 };
 
 export const mallAreaMapUrl =
-  "https://www.google.com/maps/search/?api=1&query=New+Sohag%2C+Sohag+Governorate%2C+Egypt";
+  "https://maps.app.goo.gl/XCHkWUUo8zKWQ45q9?g_st=aw";

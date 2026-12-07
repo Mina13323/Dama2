@@ -55,7 +55,7 @@ export function MallPageView({ locale, dict, plans, sections, floorIds }: Props)
         title={
           <>
             <span className="block" dir="ltr">{t.hero.name}</span>
-            <span className="mt-2 block font-display text-[clamp(1.4rem,2.4vw,2.2rem)] italic text-red-primary">{t.hero.tagline}</span>
+            <span className="mt-2 block font-display text-[clamp(1.435rem,2.1vw,1.825rem)] italic text-red-primary">{t.hero.tagline}</span>
           </>
         }
         body={
@@ -122,7 +122,7 @@ export function MallPageView({ locale, dict, plans, sections, floorIds }: Props)
               <span className="h-[2px] w-5 rounded-full bg-red-primary" aria-hidden />
               {t.vision.eyebrow}
             </p>
-            <h2 id="mall-vision-title" className="mt-5 font-display text-[clamp(2.2rem,4.4vw,4rem)] leading-[1.05] text-ink">
+            <h2 id="mall-vision-title" className="mt-5 font-display text-[clamp(2rem,3.2vw,2.618rem)] leading-[1.05] text-ink">
               <span className="block">{t.vision.titleLines[0]}</span>
               <span className="mt-1 block italic text-red-primary">{t.vision.titleLines[1].replace(/\*/g, "")}</span>
             </h2>
@@ -175,7 +175,6 @@ export function MallPageView({ locale, dict, plans, sections, floorIds }: Props)
                   <span className="text-caption text-muted">{ar ? "التوسع الجنوبي" : "Southern expansion"}</span>
                 </span>
               </div>
-              <p className="mt-4 text-caption leading-golden text-subtle">{t.location.note}</p>
             </div>
 
             {/* Destinations */}
@@ -278,7 +277,7 @@ export function MallPageView({ locale, dict, plans, sections, floorIds }: Props)
                 <span className="h-[2px] w-5 rounded-full bg-red-primary" aria-hidden />
                 {t.unitTypes.eyebrow}
               </p>
-              <h2 id="mall-units-title" className="mt-4 font-display text-[clamp(2.1rem,4vw,3.5rem)] leading-tight text-white">
+              <h2 id="mall-units-title" className="mt-4 font-display text-[clamp(2rem,3.2vw,2.618rem)] leading-tight text-white">
                 <span className="block">{t.unitTypes.titleLines[0]}</span>
                 <span className="mt-1 block italic text-red-light">{t.unitTypes.titleLines[1].replace(/\*/g, "")}</span>
               </h2>
@@ -345,7 +344,7 @@ export function MallPageView({ locale, dict, plans, sections, floorIds }: Props)
                     </div>
                     <h3 className="mt-4 font-display text-2xl sm:text-3xl text-ink">{share.title}</h3>
                     <div className="mt-5 flex items-baseline gap-3">
-                      <p className="font-display text-3xl sm:text-4xl font-bold text-red-primary" dir="ltr">
+                      <p className="font-display text-title-lg sm:text-title-xl font-bold text-red-primary" dir="ltr">
                         {share.totalSharePrice}
                       </p>
                       <span className="text-small text-muted" dir="ltr">({share.pricePerM2})</span>
@@ -385,7 +384,7 @@ export function MallPageView({ locale, dict, plans, sections, floorIds }: Props)
                 <div className="grid grid-cols-2 gap-4 sm:gap-5">
                   {t.operations.metrics.map((m) => (
                     <div key={m.label} className="rounded-tile border border-border bg-canvas p-5 sm:p-6 shadow-xs">
-                      <p className="font-display text-3xl sm:text-4xl font-bold text-red-primary" dir="ltr">{m.value}</p>
+                      <p className="font-display text-title-lg sm:text-title-xl font-bold text-red-primary" dir="ltr">{m.value}</p>
                       <p className="mt-1.5 text-body-sm font-semibold text-ink">{m.label}</p>
                       <p className="mt-1 text-small leading-golden text-muted">{m.desc}</p>
                     </div>
@@ -495,17 +494,6 @@ export function MallPageView({ locale, dict, plans, sections, floorIds }: Props)
         </div>
       </section>
 
-        </>
-      )}
-      {/* ---------- Source note ---------- */}
-      {show("source") && (
-        <>
-      <div className="border-t border-border bg-canvas">
-        <div className="frame-wide flex flex-wrap items-baseline justify-between gap-3 py-8">
-          <p className="text-caption font-semibold tracking-wider text-red-primary uppercase rtl:tracking-normal">{t.source.label}</p>
-          <p className="max-w-2xl text-caption leading-golden text-subtle">{t.source.body}</p>
-        </div>
-      </div>
         </>
       )}
     </div>

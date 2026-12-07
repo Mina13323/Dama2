@@ -22,7 +22,7 @@ export function RawasinArchitecture({ locale }: { locale: Locale }) {
           <dl className="grid grid-cols-2 gap-3 lg:col-span-5">
             {t.stats.map((s, i) => (
               <div key={s.value} data-reveal="fade" style={stagger(i)} className={card}>
-                <dt className="font-serif text-[2rem] leading-none text-red-primary" dir="auto">{s.value}</dt>
+                <dt className="font-serif text-title-xl leading-none text-red-primary" dir="auto">{s.value}</dt>
                 <dd className="mt-3 text-small leading-golden text-ink-soft">{s.label}</dd>
               </div>
             ))}

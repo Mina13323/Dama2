@@ -32,7 +32,7 @@ export function LegalPageView({ locale, dict, kind }: { locale: Locale; dict: Di
           </span>
         </div>
 
-        <h1 className="mt-4 font-serif text-[clamp(2.5rem,4.5vw,3.75rem)] font-normal text-ink">
+        <h1 className="mt-4 font-serif text-[clamp(2rem,3.2vw,2.618rem)] font-normal text-ink">
           <span className="enter-line block">{t.hero.title}</span>
         </h1>
         <p className="mt-3 text-small text-subtle">{t.hero.lastUpdated}</p>
@@ -44,7 +44,7 @@ export function LegalPageView({ locale, dict, kind }: { locale: Locale; dict: Di
             <div className="space-y-10">
               {t.sections.map((section, idx) => (
                 <section key={idx} data-reveal="up" style={stagger(idx)}>
-                  <h2 className="font-serif text-[clamp(1.4rem,2.2vw,1.8rem)] font-normal text-ink">{section.heading}</h2>
+                  <h2 className="font-serif text-[clamp(1.272rem,1.7vw,1.435rem)] font-normal text-ink">{section.heading}</h2>
                   <div className="mt-4 space-y-3">
                     {section.paragraphs.map((p, pIdx) => (
                       <p key={pIdx} className="text-body leading-golden text-ink-soft">{p}</p>

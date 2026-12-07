@@ -1,7 +1,10 @@
 import Image from "next/image";
+import { BrickWall, Leaf, Sunrise, SunMedium } from "lucide-react";
 import type { Dictionary, Locale } from "@/content";
 import { images } from "@/content/site";
 import { stagger } from "../motion/Lines";
+
+const featureIcons = [SunMedium, Sunrise, BrickWall, Leaf];
 
 export function Values({ dict }: { dict: Dictionary; locale?: Locale }) {
   const t = dict.values;
@@ -39,7 +42,7 @@ export function Values({ dict }: { dict: Dictionary; locale?: Locale }) {
 
             <h2
               id="commitment-title"
-              className="mt-5 font-display text-[clamp(2rem,3.2vw,3rem)] font-normal leading-[1.12] tracking-tight text-ink"
+              className="mt-5 font-display text-[clamp(1.825rem,2.6vw,2.322rem)] font-normal leading-[1.12] tracking-tight text-ink"
             >
               <span className="block">{t.titleLines[0]}</span>
               <span className="mt-1 block italic text-red-primary">
@@ -54,19 +57,22 @@ export function Values({ dict }: { dict: Dictionary; locale?: Locale }) {
 
           {/* Right Column: stacked pillars in a stone capsule */}
           <div data-reveal="fade" style={stagger(2)} className="lg:col-span-3">
-            <div className="mx-auto max-w-[260px] rounded-panel bg-[#EDEBE5] px-10 py-12 shadow-xs lg:ms-auto lg:me-0">
-              <ul className="flex flex-col gap-5">
-                {stackedItems.map((item) => (
+            <ul className="mx-auto flex max-w-[340px] flex-col gap-3 lg:ms-auto lg:me-0">
+              {stackedItems.map((item, i) => {
+                const Icon = featureIcons[i % featureIcons.length];
+                return (
                   <li
                     key={item}
-                    className="text-small font-semibold tracking-[0.28em] text-ink uppercase transition-colors hover:text-red-primary rtl:tracking-normal"
+                    className="group flex items-center gap-4 rounded-2xl border border-ink/5 bg-[#EDEBE5] px-4 py-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-card"
                   >
-                    {item}
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-red-primary transition-colors group-hover:bg-red-primary group-hover:text-white">
+                      <Icon aria-hidden className="size-5" strokeWidth={1.6} />
+                    </span>
+                    <span className="text-small font-semibold leading-snug tracking-[0.04em] text-ink">{item}</span>
                   </li>
-                ))}
-              </ul>
-              <span className="mt-7 block h-0.5 w-7 bg-red-primary" aria-hidden />
-            </div>
+                );
+              })}
+            </ul>
           </div>
         </div>
       </div>

@@ -189,7 +189,7 @@ export function CareersView({
               {labels.culture.eyebrow}
             </p>
           </div>
-          <h2 id="careers-culture-title" className="mt-3 font-serif text-[clamp(2.2rem,4vw,3.25rem)] font-normal leading-tight text-ink">
+          <h2 id="careers-culture-title" className="mt-3 font-serif text-[clamp(1.825rem,2.6vw,2.322rem)] font-normal leading-tight text-ink">
             {labels.culture.titleLines.map((line) => <Accent key={line} text={line + " "} />)}
           </h2>
           <p className="mt-4 text-body font-normal leading-golden text-ink-soft">
@@ -234,7 +234,7 @@ export function CareersView({
                   {labels.positions.eyebrow}
                 </p>
               </div>
-              <h2 id="careers-positions-title" className="mt-3 font-serif text-[clamp(2.2rem,4vw,3.25rem)] font-normal leading-tight text-ink">
+              <h2 id="careers-positions-title" className="mt-3 font-serif text-[clamp(1.825rem,2.6vw,2.322rem)] font-normal leading-tight text-ink">
                 {labels.positions.titleLines.map((line) => <Accent key={line} text={line + " "} />)}
               </h2>
               <p className="mt-4 text-body font-normal leading-golden text-ink-soft">

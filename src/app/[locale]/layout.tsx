@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { SocialRail } from "@/components/SocialRail";
 import { revealBootScript } from "@/components/motion/boot";
 import { RevealController } from "@/components/motion/RevealController";
 import { getDictionary, isLocale, locales } from "@/content";
@@ -24,6 +25,7 @@ const body = localFont({
     { path: "../../fonts/manrope-latin-500-normal.woff2", weight: "500", style: "normal" },
     { path: "../../fonts/manrope-latin-600-normal.woff2", weight: "600", style: "normal" },
     { path: "../../fonts/manrope-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "../../fonts/manrope-latin-800-normal.woff2", weight: "800", style: "normal" },
   ],
   variable: "--font-body",
   display: "swap",
@@ -120,6 +122,7 @@ export default async function LocaleLayout({
         <Header dict={dict} locale={locale} menu={menu} />
         <main id="main">{children}</main>
         <Footer dict={dict} locale={locale} menu={menu} />
+        <SocialRail locale={locale} />
         <RevealController />
       </body>
     </html>

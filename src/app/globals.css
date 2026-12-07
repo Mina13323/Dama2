@@ -49,6 +49,9 @@
   --text-title-sm: 1.435rem; /* 23px   */
   --text-title: 1.618rem; /* 25.9px = 16·φ */
   --text-title-lg: 1.825rem; /* 29.2px */
+  --text-title-xl: 2.058rem; /* 32.9px */
+  --text-display-sm: 2.322rem; /* 37px */
+  --text-display: 2.618rem; /* 41.9px = 16·φ², the largest size used */
   --leading-golden: 1.618;
 
   /* Radius: card 28px, one golden step either side */
@@ -169,21 +172,21 @@ body {
     font-weight: 400;
     line-height: 1.04;
     letter-spacing: -0.01em;
-    font-size: clamp(2.618rem, 4.8vw, 4.786rem); /* φ² → 16·φ^3.25 */
+    font-size: clamp(2rem, 3.2vw, 2.618rem); /* capped at φ² */
   }
   .heading-lg {
     font-family: var(--font-display);
     font-weight: 400;
     line-height: 1.08;
     letter-spacing: -0.005em;
-    font-size: clamp(2.322rem, 3.9vw, 4.236rem); /* → φ³ */
+    font-size: clamp(1.825rem, 2.6vw, 2.322rem);
   }
   .heading-md {
     font-family: var(--font-display);
     font-weight: 400;
     line-height: 1.15;
     letter-spacing: -0.005em;
-    font-size: clamp(1.435rem, 2.4vw, 1.825rem);
+    font-size: clamp(1.435rem, 2.1vw, 1.825rem);
   }
   /* Shared page language (matches the Home / About redesign): wide frame, cream grounds. */
   .frame-wide {

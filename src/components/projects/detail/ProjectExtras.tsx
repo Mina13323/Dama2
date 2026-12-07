@@ -89,7 +89,7 @@ export function ProjectLocation({ project, dict, locale }: { project: Project; d
               {t.eyebrow}
             </p>
           </div>
-          <Lines id="location-title" lines={[copy.location]} delay={1} className="font-serif text-[clamp(2rem,3.5vw,3rem)] font-normal leading-tight text-ink mt-4" />
+          <Lines id="location-title" lines={[copy.location]} delay={1} className="font-serif text-[clamp(1.825rem,2.6vw,2.322rem)] font-normal leading-tight text-ink mt-4" />
           <p data-reveal="up" style={stagger(2)} className="mt-5 max-w-md text-body-sm font-normal leading-golden text-ink-soft">
             {copy.locationNote ?? t.pending}
           </p>

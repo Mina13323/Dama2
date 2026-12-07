@@ -30,7 +30,7 @@ export function FinalCta({ dict, locale }: { dict: Dictionary; locale: Locale })
           <div>
             <h2
               id="cta-title"
-              className="font-display text-[clamp(1.9rem,3.2vw,3rem)] font-normal leading-tight tracking-tight text-ink"
+              className="font-display text-[clamp(1.825rem,2.6vw,2.322rem)] font-normal leading-tight tracking-tight text-ink"
             >
               {title}
             </h2>

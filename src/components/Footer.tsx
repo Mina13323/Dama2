@@ -1,44 +1,27 @@
 import Link from "next/link";
 import Image from "next/image";
-import { FileText, Phone, ShieldCheck } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import type { Dictionary, Locale } from "@/content";
 import { footerGroups, href, leafLabel, type ProjectMenu } from "@/lib/routes";
-import { contact, contactVerified, social, socialVerified } from "@/content/site";
+import { officialContact, social, socialVerified } from "@/content/site";
 import { Logo } from "./ui";
+import { socialIcons } from "./socialIcons";
 import { Accent, stagger } from "./motion/Lines";
 import { res } from "@/content/assets";
 
-const socialIcons: Record<string, string> = {
-  Instagram:
-    "M12 7.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2Zm0 7.6a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm4.8-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2ZM12 3c-2.4 0-2.7 0-3.7.1-3.3.2-5 1.9-5.2 5.2C3 9.3 3 9.6 3 12s0 2.7.1 3.7c.2 3.3 1.9 5 5.2 5.2 1 .1 1.3.1 3.7.1s2.7 0 3.7-.1c3.3-.2 5-1.9 5.2-5.2.1-1 .1-1.3.1-3.7s0-2.7-.1-3.7c-.2-3.3-1.9-5-5.2-5.2C14.7 3 14.4 3 12 3Z",
-  LinkedIn:
-    "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.06c.53-1 1.84-2.06 3.8-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.5Z",
-  YouTube:
-    "M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z",
-  Facebook:
-    "M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.86.24-1.45 1.48-1.45H16.5V4.47A20 20 0 0 0 14.2 4.4c-2.28 0-3.84 1.39-3.84 3.95v2.15H7.8v3h2.56V21h3.14Z",
-};
-
-const contactIcons: Record<string, typeof Phone> = { contact: Phone, privacy: FileText, terms: ShieldCheck };
-
 export function Footer({ dict, locale, menu }: { dict: Dictionary; locale: Locale; menu: ProjectMenu }) {
   const t = dict.footer;
-  // Company, then one group per project branch (from the registry), then Contact.
-  const corporate = (id: "company" | "contact") => {
-    const g = footerGroups.find((x) => x.id === id)!;
-    return { id, title: g.title[locale], links: g.links.map((l) => ({ id: l.key as string, href: href(l.key, locale), label: leafLabel(l, locale) })) };
-  };
-  const groups = [
-    corporate("company"),
-    // With several projects, name the project too ("Rawasin · Residential") so columns stay distinct.
-    ...menu.flatMap((p) => p.branches.map((b) => ({ id: `${p.slug}-${b.id}`, title: menu.length > 1 && !b.label.includes(p.name) ? `${p.name} · ${b.label}` : b.label, links: b.links.map((l) => ({ id: l.href, href: l.href, label: l.label })) }))),
-    corporate("contact"),
-  ];
+  // Helpful Links: company pages (minus the developments index, which sits under Our Developments) + contact.
+  const helpful = [
+    ...footerGroups.find((x) => x.id === "company")!.links.filter((l) => l.key !== "developments"),
+    ...footerGroups.find((x) => x.id === "contact")!.links,
+  ].map((l) => ({ id: l.key as string, href: href(l.key, locale), label: leafLabel(l, locale) }));
+  const headCls = "text-small font-bold tracking-[0.12em] text-white uppercase rtl:tracking-normal";
   const year = new Date().getFullYear();
   const socials = socialVerified ? social.filter((s) => s.href) : [];
   const building = res(locale).screenPassage;
 
-  const linkCls = "inline-flex min-h-9 items-center text-body-sm text-white/80 transition-colors hover:text-[#E0434C]";
+  const linkCls = "inline-flex min-h-7 items-center text-body-sm text-white/80 transition-colors hover:text-[#E0434C]";
 
   return (
     <footer className="relative isolate overflow-hidden bg-charcoal text-white">
@@ -48,25 +31,24 @@ export function Footer({ dict, locale, menu }: { dict: Dictionary; locale: Local
       </div>
       <div aria-hidden className="pointer-events-none absolute -end-[6%] -top-[30%] -z-10 hidden aspect-square w-[34vw] rounded-full border border-white/[0.06] lg:block" />
 
-      <div className="mx-auto w-full max-w-[1600px] px-4 pb-10 pt-16 sm:px-8 lg:px-14 lg:pb-12 lg:pt-20">
+      <div className="mx-auto w-full max-w-[1600px] px-4 pb-6 pt-10 sm:px-8 lg:px-14 lg:pb-6 lg:pt-12">
         <Link href={href("home", locale)} aria-label={dict.a11y.home} className="inline-block">
           <Logo tone="light" />
         </Link>
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_auto_minmax(0,2.4fr)] lg:gap-14 lg:pe-[18%]">
-          {/* Brand statement */}
+        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-10 lg:pe-[18%]">
+          {/* Brand + socials */}
           <div data-reveal="up" style={stagger(0)}>
-            <p className="font-display text-[clamp(2rem,2.8vw,2.9rem)] leading-[1.12] text-white">
+            <p className="font-display text-[clamp(1.25rem,1.7vw,1.5rem)] leading-[1.15] text-white">
               {t.titleLines.map((line) => (
                 <span key={line} className="block">
                   <Accent text={line} />
                 </span>
               ))}
             </p>
-            <p className="mt-6 max-w-md text-body-sm leading-[1.75] text-white/75">{t.description}</p>
 
             {socials.length > 0 && (
-              <ul className="mt-8 flex gap-4" aria-label={t.follow}>
+              <ul className="mt-5 flex gap-3" aria-label={t.follow}>
                 {socials.map((s) => (
                   <li key={s.label}>
                     <a
@@ -74,10 +56,10 @@ export function Footer({ dict, locale, menu }: { dict: Dictionary; locale: Local
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={s.label}
-                      className="inline-flex size-12 items-center justify-center rounded-full border border-white/60 text-white transition-all duration-200 hover:border-red-primary hover:bg-red-primary"
+                      className="inline-flex size-9 items-center justify-center rounded-full border border-white/60 text-white transition-all duration-200 hover:border-red-primary hover:bg-red-primary"
                     >
-                      <svg aria-hidden viewBox="0 0 24 24" className="size-5 fill-current">
-                        <path d={socialIcons[s.label] || ""} />
+                      <svg aria-hidden viewBox="0 0 24 24" className="size-4 fill-current">
+                        <path fillRule={s.label === "Instagram" ? "evenodd" : "nonzero"} d={socialIcons[s.label] || ""} />
                       </svg>
                     </a>
                   </li>
@@ -86,42 +68,66 @@ export function Footer({ dict, locale, menu }: { dict: Dictionary; locale: Local
             )}
           </div>
 
-          <span aria-hidden className="hidden w-px bg-white/15 lg:block" />
+          {/* Helpful Links */}
+          <nav data-reveal="up" style={stagger(1)} aria-label={t.quickLinks}>
+            <h3 className={headCls}>{t.quickLinks}</h3>
+            <ul className="mt-3 space-y-1">
+              {helpful.map((l) => (
+                <li key={l.id}>
+                  <Link href={l.href} className={linkCls}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-          {/* Link groups: Company / Residential / Commercial / Contact */}
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))]">
-            {groups.map((g, i) => (
-              <nav key={g.id} data-reveal="up" style={stagger(1 + i)} aria-label={g.title}>
-                <h3 className="text-small font-bold tracking-[0.12em] text-white uppercase rtl:tracking-normal">{g.title}</h3>
-                <ul className="mt-5 space-y-2.5">
-                  {g.links.map((l) => {
-                    const Icon = g.id === "contact" ? contactIcons[l.id as keyof typeof contactIcons] : undefined;
-                    return (
-                      <li key={l.id}>
-                        <Link href={l.href} className={`${linkCls} ${Icon ? "gap-3" : ""}`}>
-                          {Icon && <Icon aria-hidden className="size-5 shrink-0 text-white/80" strokeWidth={1.4} />}
-                          {l.label}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-                {g.id === "contact" && contactVerified && (
-                  <ul className="mt-5 space-y-3 text-body-sm text-white/70">
-                    {contact.phone && (
-                      <li><a href={`tel:${contact.phone.replace(/\s/g, "")}`} dir="ltr" className="hover:text-white">{contact.phone}</a></li>
-                    )}
-                    {contact.email && (
-                      <li><a href={`mailto:${contact.email}`} dir="ltr" className="hover:text-white">{contact.email}</a></li>
-                    )}
-                  </ul>
-                )}
-              </nav>
-            ))}
+          {/* Our Developments */}
+          <nav data-reveal="up" style={stagger(2)} aria-label={t.ourProjects}>
+            <h3 className={headCls}>{t.ourProjects}</h3>
+            <ul className="mt-3 space-y-1">
+              {menu.map((p) => (
+                <li key={p.slug}>
+                  <Link href={p.href} className={linkCls}>{p.name}</Link>
+                </li>
+              ))}
+              {menu.flatMap((p) => p.branches.filter((b) => b.id === "mall")).map((b) => (
+                <li key={b.href}>
+                  <Link href={b.href} className={linkCls}>{b.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Address */}
+          <div data-reveal="up" style={stagger(3)}>
+            <h3 className={headCls}>{locale === "ar" ? "العنوان" : "Address"}</h3>
+            <ul className="mt-3 space-y-2 text-body-sm text-white/80">
+              {[
+                { n: officialContact.hotline, l: locale === "ar" ? "الخط الساخن" : "Hotline" },
+                { n: officialContact.phone, l: locale === "ar" ? "الهاتف" : "Mobile" },
+              ].map((p) => (
+                <li key={p.n} className="flex items-start gap-3">
+                  <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-red-primary" strokeWidth={1.6} />
+                  <span className="flex flex-col items-start leading-tight">
+                    <span className="text-caption text-white/55">{p.l}</span>
+                    <a href={`tel:${p.n}`} dir="ltr" className="mt-0.5 inline-block whitespace-nowrap hover:text-white">{p.n}</a>
+                  </span>
+                </li>
+              ))}
+              <li className="flex items-start gap-3">
+                <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-red-primary" strokeWidth={1.6} />
+                <a href={`mailto:${officialContact.email}`} dir="ltr" className="hover:text-white">{officialContact.email}</a>
+              </li>
+              {officialContact.offices.map((o) => (
+                <li key={o.id} className="flex items-start gap-3">
+                  <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-red-primary" strokeWidth={1.6} />
+                  <a href={o.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">{o.label[locale]}</a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-8 text-body-sm text-white/70 sm:flex-row sm:items-center lg:mt-24">
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-4 text-body-sm text-white/70 sm:flex-row sm:items-center lg:mt-8">
           <p>© {year} {t.rights}</p>
           <p className="flex items-center gap-3 text-small font-bold tracking-[0.24em] text-white uppercase rtl:tracking-normal">
             <span aria-hidden className="h-0.5 w-5 bg-red-primary" />

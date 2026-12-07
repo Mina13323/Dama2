@@ -36,7 +36,7 @@ export function ProjectGallery({ images, name, labels }: { images: string[]; nam
                 {labels.eyebrow}
               </p>
             </div>
-            <Lines id="gallery-title" lines={labels.titleLines} delay={1} className="font-serif text-[clamp(2.2rem,4vw,3.25rem)] font-normal leading-tight text-ink mt-4" />
+            <Lines id="gallery-title" lines={labels.titleLines} delay={1} className="font-serif text-[clamp(1.825rem,2.6vw,2.322rem)] font-normal leading-tight text-ink mt-4" />
           </div>
         </div>
 

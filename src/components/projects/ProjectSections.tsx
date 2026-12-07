@@ -73,7 +73,6 @@ function Part({ part, ctx, scope }: { part: SectionPart; ctx: Ctx; scope: string
           enquireHref={href("contact", locale)}
           labels={{
             eyebrow: t.eyebrow, lines: t.titleLines, body: t.body, area: t.areaLabel, highlights: t.highlightsLabel, enquire: t.enquireCta,
-            planNote: ar ? "المخطط منشور كما ورد في كتيّب المشروع." : "The plan is reproduced as published in the project brochure.",
             planAlt: ar ? "مخطط الشقة" : "Floor plan",
           }}
         />

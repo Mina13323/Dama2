@@ -40,7 +40,7 @@ export function Projects({ dict, locale }: { dict: Dictionary; locale: Locale })
 
         <h2
           id="featured-project-title"
-          className="mt-4 font-display text-[clamp(3rem,calc(var(--u)*5.6),5.75rem)] font-normal leading-none tracking-[-0.015em] text-ink lg:mt-[calc(var(--u)*1.4)]"
+          className="mt-4 font-display text-[clamp(2rem,3.2vw,2.618rem)] font-normal leading-none tracking-[-0.015em] text-ink lg:mt-[calc(var(--u)*1.4)]"
         >
           {t.titleLines[0]}
         </h2>
@@ -85,7 +85,7 @@ export function Projects({ dict, locale }: { dict: Dictionary; locale: Locale })
           {t.communityLabel || (locale === "ar" ? "مجتمع من" : "A COMMUNITY OF")}
         </span>
         <span className="relative mt-4 flex items-end justify-between gap-6 lg:mt-[calc(var(--u)*1.3)]">
-          <span className="max-w-[11em] text-[clamp(1.25rem,calc(var(--u)*1.8),1.75rem)] font-medium uppercase leading-[1.25] tracking-[0.01em]">
+          <span className="max-w-[11em] text-[clamp(1.272rem,1.7vw,1.435rem)] font-medium uppercase leading-[1.25] tracking-[0.01em]">
             {t.communityUnits || (locale === "ar" ? "٥ طوابق · ٦٬٢٨٠ م²" : "5 LEVELS · 6,280 M²")}
           </span>
           <span className="flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-white/85 transition-transform duration-200 group-hover:scale-105 lg:size-[max(44px,calc(var(--u)*4.2))]">

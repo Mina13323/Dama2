@@ -26,7 +26,7 @@ export function VisionMission({ dict }: { dict: Dictionary }) {
               <span aria-hidden className="h-[2px] w-5 bg-red-primary" />
               {t.eyebrow}
             </p>
-            <h2 id="vision-mission-title" className="mt-5 font-display text-[clamp(2.5rem,4.4vw,4.6rem)] leading-[1.08] text-ink">
+            <h2 id="vision-mission-title" className="mt-5 font-display text-[clamp(2rem,3.2vw,2.618rem)] leading-[1.08] text-ink">
               {t.titleLines.map((line) => (
                 <span key={line} className="block">
                   <Accent text={line} />
@@ -66,7 +66,7 @@ function Statement({ panel, icon, tone, base }: { panel: Panel; icon: ReactNode;
         </svg>
       )}
       <span className={`flex size-16 items-center justify-center rounded-2xl ${red ? "border border-white/70 text-white" : "border border-red-primary/25 bg-red-soft text-red-primary"}`}>{icon}</span>
-      <h3 className="mt-7 font-display text-[clamp(1.9rem,2.6vw,2.6rem)] leading-tight">{panel.label}</h3>
+      <h3 className="mt-7 font-display text-[clamp(1.825rem,2.6vw,2.322rem)] leading-tight">{panel.label}</h3>
       <p className={`relative mt-5 text-body leading-[1.75] ${red ? "text-white/90" : "text-muted"}`}>{panel.body}</p>
     </article>
   );

@@ -46,7 +46,7 @@ export function CurvedHero({
               <span className="h-[2px] w-6 bg-red-primary" aria-hidden />
             </div>
           )}
-          <h1 id={id} className="enter-line mt-6 font-display text-[clamp(2.6rem,4.4vw,4.8rem)] font-normal leading-[1.06] tracking-tight text-ink" style={{ animationDelay: "200ms" }}>
+          <h1 id={id} className="enter-line mt-6 font-display text-[clamp(2rem,3.2vw,2.618rem)] font-normal leading-[1.06] tracking-tight text-ink" style={{ animationDelay: "200ms" }}>
             {title}
           </h1>
           {body && (

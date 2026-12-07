@@ -28,7 +28,7 @@ export function Partners({ dict }: { dict: Dictionary }) {
             <span aria-hidden className="h-[2px] w-5 bg-red-primary" />
             {t.eyebrow}
           </p>
-          <h2 id="partners-title" className="mt-5 font-display text-[clamp(2.6rem,4.6vw,4.8rem)] leading-[1.04] text-ink">
+          <h2 id="partners-title" className="mt-5 font-display text-[clamp(2rem,3.2vw,2.618rem)] leading-[1.04] text-ink">
             {t.titleLines.map((line) => (
               <span key={line} className="block">
                 <Accent text={line} />
@@ -56,7 +56,7 @@ export function Partners({ dict }: { dict: Dictionary }) {
                       {logo ? (
                         <Image src={logo.src} alt={entry.name} width={logo.w} height={logo.h} loading="lazy" className="max-h-16 w-auto max-w-[200px] object-contain object-left mix-blend-multiply rtl:object-right" />
                       ) : (
-                        <p className="font-display text-[clamp(1.5rem,2vw,1.9rem)] leading-tight text-ink">{entry.name}</p>
+                        <p className="font-display text-[clamp(1.435rem,2.1vw,1.825rem)] leading-tight text-ink">{entry.name}</p>
                       )}
                     </div>
                     <span aria-hidden className="h-16 w-px shrink-0 bg-ink/12" />

@@ -26,7 +26,7 @@ export function AboutLeadership({ dict }: { dict: Dictionary }) {
             <span aria-hidden className="h-[2px] w-5 bg-red-primary" />
             {t.eyebrow}
           </p>
-          <h2 id="leadership-title" className="mt-5 font-display text-[clamp(2.5rem,4.4vw,4.6rem)] leading-[1.06] text-ink">
+          <h2 id="leadership-title" className="mt-5 font-display text-[clamp(2rem,3.2vw,2.618rem)] leading-[1.06] text-ink">
             {t.titleLines.map((line) => (
               <span key={line} className="block">
                 <Accent text={line} />
@@ -37,7 +37,7 @@ export function AboutLeadership({ dict }: { dict: Dictionary }) {
 
           <div className="mt-10 max-w-md rounded-card border border-white bg-white/85 p-7 shadow-card backdrop-blur-md">
             <p className="text-small font-bold tracking-[0.16em] text-red-primary uppercase rtl:tracking-normal">{t.roles.ceo}</p>
-            <p className={`mt-3 font-display text-[1.8rem] leading-tight ${ceo.name ? "text-ink" : "text-subtle"}`}>{ceo.name || t.namePending}</p>
+            <p className={`mt-3 font-display text-title-lg leading-tight ${ceo.name ? "text-ink" : "text-subtle"}`}>{ceo.name || t.namePending}</p>
             {ceo.linkedin && (
               <a href={ceo.linkedin} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-body-sm font-semibold text-ink hover:text-red-primary">
                 {t.linkedin}

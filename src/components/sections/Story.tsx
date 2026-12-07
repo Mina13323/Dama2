@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Gem, Leaf, Users } from "lucide-react";
+import { ArrowRight, Gem, Leaf } from "lucide-react";
 import type { Dictionary, Locale } from "@/content";
 import { images } from "@/content/site";
 import { stagger } from "../motion/Lines";
@@ -8,7 +8,7 @@ import { storyGrid, storyRow } from "./layout";
 
 export function Story({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const t = dict.story;
-  const icons = [Leaf, Users, Gem];
+  const icons = [Leaf, Gem];
   const [tagA, tagB] = (t.tag || "OUR STORY").split(" ");
 
   return (
@@ -50,7 +50,7 @@ export function Story({ dict, locale }: { dict: Dictionary; locale: Locale }) {
 
             <h2
               id="story-title"
-              className="mt-[calc(var(--u)*1.6)] font-display text-[clamp(2.5rem,calc(var(--u)*4.7),4.5rem)] font-normal leading-[1.08] tracking-[-0.01em] text-ink"
+              className="mt-[calc(var(--u)*1.6)] font-display text-[clamp(2rem,3.2vw,2.618rem)] font-normal leading-[1.08] tracking-[-0.01em] text-ink"
             >
               <span className="block">{t.titleLines[0]}</span>
               {t.titleLines[1]?.split(/(\*[^*]+\*)/).map((part, i) =>
@@ -83,7 +83,7 @@ export function Story({ dict, locale }: { dict: Dictionary; locale: Locale }) {
             style={stagger(2)}
             className="order-3 flex flex-col overflow-hidden lg:order-none rounded-card border border-white/80 bg-canvas pb-6 shadow-card lg:rounded-e-none lg:rounded-s-[calc(var(--u)*3.6)] lg:border-e-0 lg:pb-[calc(var(--u)*2.4)]"
           >
-            <div className="relative ms-10 h-44 shrink-0 overflow-hidden rounded-es-panel rounded-ss-panel lg:ms-[calc(var(--u)*3)] lg:h-[32%] lg:rounded-es-[calc(var(--u)*3)] lg:rounded-ss-[calc(var(--u)*3)]">
+            <div className="relative ms-10 h-44 shrink-0 overflow-hidden rounded-es-panel rounded-ss-panel lg:ms-[calc(var(--u)*3)] lg:h-auto lg:min-h-[32%] lg:flex-1 lg:rounded-es-[calc(var(--u)*3)] lg:rounded-ss-[calc(var(--u)*3)]">
               <Image
                 src={images.courtyardPalms}
                 alt=""

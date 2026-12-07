@@ -46,7 +46,7 @@ export function AboutStory({ dict }: { dict: Dictionary }) {
             <span aria-hidden className="h-[2px] w-5 bg-red-primary" />
             {t.eyebrow}
           </p>
-          <h2 id="about-story-title" className="mt-5 font-display text-[clamp(2.6rem,4.8vw,5rem)] leading-[1.04] text-ink">
+          <h2 id="about-story-title" className="mt-5 font-display text-[clamp(2rem,3.2vw,2.618rem)] leading-[1.04] text-ink">
             {t.titleLines.map((line) => (
               <span key={line} className="block">
                 <Accent text={line} />

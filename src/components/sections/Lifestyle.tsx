@@ -35,7 +35,7 @@ export function Lifestyle({ dict, locale }: { dict: Dictionary; locale: Locale }
   ];
 
   return (
-    <section id="lifestyle" aria-labelledby="lifestyle-title" className="relative isolate overflow-hidden bg-sand px-4 py-12 sm:px-8 lg:pb-[calc(var(--u)*3.4)] lg:pe-[calc(var(--u)*7)] lg:ps-[calc(var(--u)*6.9)] lg:pt-[calc(var(--u)*4.6)]">
+    <section id="lifestyle" aria-labelledby="lifestyle-title" className="relative isolate overflow-hidden bg-sand px-4 py-12 sm:px-8 lg:pb-[calc(var(--u)*3)] lg:pe-14 lg:ps-14 lg:pt-[calc(var(--u)*3.4)]">
       {/* Background: soft panel, stone arches, faded tree, red dome */}
       <div aria-hidden className="pointer-events-none absolute inset-y-0 start-0 end-[calc(var(--u)*22)] -z-10 hidden rounded-ss-[calc(var(--u)*4)] bg-canvas lg:block" />
       <div aria-hidden className="pointer-events-none absolute start-0 top-[calc(var(--u)*18.5)] -z-10 hidden h-[calc(var(--u)*30)] w-[calc(var(--u)*3.6)] rounded-e-full bg-stone lg:block" />
@@ -49,7 +49,7 @@ export function Lifestyle({ dict, locale }: { dict: Dictionary; locale: Locale }
       <div aria-hidden className="pointer-events-none absolute bottom-0 end-0 hidden h-[calc(var(--u)*26)] w-[calc(var(--u)*7.6)] rounded-ss-[calc(var(--u)*6)] bg-gradient-to-b from-red-bright to-red-deep lg:block" />
 
       {/* Header: heading | divider | copy */}
-      <div className="grid gap-6 lg:grid-cols-[calc(var(--u)*41)_1px_minmax(0,calc(var(--u)*25))] lg:gap-x-[calc(var(--u)*2.1)]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_1px_minmax(0,1fr)] lg:items-center lg:gap-x-[calc(var(--u)*3)] lg:pe-[calc(var(--u)*14)]">
         <div data-reveal="fade">
           <div className="flex items-center gap-4">
             <span className="h-[3px] w-4 rounded-full bg-red-primary" aria-hidden />
@@ -58,7 +58,7 @@ export function Lifestyle({ dict, locale }: { dict: Dictionary; locale: Locale }
 
           <h2
             id="lifestyle-title"
-            className="mt-4 font-display text-[clamp(2.75rem,calc(var(--u)*5.3),5.5rem)] font-normal leading-[1.08] tracking-[-0.015em] text-ink lg:mt-[calc(var(--u)*2)]"
+            className="mt-4 font-display text-[clamp(2rem,3.2vw,2.618rem)] font-normal leading-[1.12] tracking-[-0.01em] text-ink lg:mt-[calc(var(--u)*1.2)]"
           >
             <span className="block">{t.titleLines[0]}</span>
             <span className="block">
@@ -73,10 +73,10 @@ export function Lifestyle({ dict, locale }: { dict: Dictionary; locale: Locale }
           </h2>
         </div>
 
-        <span aria-hidden className="hidden bg-ink/12 lg:mt-[calc(var(--u)*1.6)] lg:block" />
+        <span aria-hidden className="hidden self-stretch bg-ink/12 lg:block" />
 
-        <div data-reveal="fade" style={stagger(1)} className="lg:pt-[calc(var(--u)*1.6)]">
-          <p className="max-w-[22rem] text-body-sm leading-[1.95] text-muted">{t.body}</p>
+        <div data-reveal="fade" style={stagger(1)}>
+          <p className="max-w-[30rem] text-body-sm leading-[1.95] text-muted">{t.body}</p>
           <Link
             href={`/${locale}/developments`}
             className="group mt-5 inline-flex items-end gap-6 text-small font-semibold text-ink lg:mt-[calc(var(--u)*1.8)]"
@@ -90,7 +90,7 @@ export function Lifestyle({ dict, locale }: { dict: Dictionary; locale: Locale }
       </div>
 
       {/* Two image cards */}
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-[calc(var(--u)*3.4)] lg:gap-[calc(var(--u)*1.4)]">
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-[calc(var(--u)*2.4)] lg:gap-[calc(var(--u)*1.4)]">
         {cards.map((card, i) => (
           <Link
             key={card.title}
@@ -109,7 +109,7 @@ export function Lifestyle({ dict, locale }: { dict: Dictionary; locale: Locale }
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 via-45% to-transparent" />
 
             <div className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-4 lg:inset-x-[calc(var(--u)*2.6)] lg:bottom-[calc(var(--u)*2.6)]">
-              <h3 className="font-display text-[clamp(1.6rem,calc(var(--u)*2.45),2.5rem)] font-normal leading-[1.12] text-white">
+              <h3 className="font-display text-[clamp(1.825rem,2.6vw,2.322rem)] font-normal leading-[1.12] text-white">
                 {splitInTwo(card.title).map((line) => (
                   <span key={line} className="block">{line}</span>
                 ))}

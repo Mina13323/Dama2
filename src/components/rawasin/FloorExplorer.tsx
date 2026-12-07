@@ -77,7 +77,7 @@ export function FloorExplorer({ floors, labels, locale, plans, contactHref }: Pr
               <span className="h-[2px] w-5 rounded-full bg-red-primary" aria-hidden />
               {labels.eyebrow}
             </p>
-            <h2 id="floors-title" className="mt-4 font-display text-[clamp(2.1rem,4vw,3.5rem)] leading-[1.06] text-ink">
+            <h2 id="floors-title" className="mt-4 font-display text-[clamp(2rem,3.2vw,2.618rem)] leading-[1.06] text-ink">
               <span className="block">{labels.titleLines[0]}</span>
               <span className="mt-1 block italic text-red-primary">{labels.titleLines[1].replace(/\*/g, "")}</span>
             </h2>
@@ -149,7 +149,7 @@ export function FloorExplorer({ floors, labels, locale, plans, contactHref }: Pr
             <p className="text-caption font-bold tracking-[0.24em] text-red-primary uppercase rtl:tracking-normal">
               {floor.officialLabel}
             </p>
-            <h3 className="mt-3 font-display text-[clamp(1.8rem,2.8vw,2.6rem)] leading-tight text-ink">{floor.headline}</h3>
+            <h3 className="mt-3 font-display text-[clamp(1.825rem,2.6vw,2.322rem)] leading-tight text-ink">{floor.headline}</h3>
             <p className="mt-4 text-body-sm leading-golden text-muted">{floor.intro}</p>
 
             {floor.categories.length > 0 && (
@@ -234,8 +234,6 @@ export function FloorExplorer({ floors, labels, locale, plans, contactHref }: Pr
           )}
           {floor.scheduleNote && <p className="mt-4 text-small leading-golden text-subtle">{floor.scheduleNote}</p>}
         </div>
-
-        <p className="mt-6 text-caption leading-golden text-subtle">{labels.sourceNote}</p>
       </div>
 
       {/* Full-screen plan viewer */}
@@ -335,9 +333,6 @@ function PlanPending({ labels, contactHref, ar }: { labels: MallCopy["floors"]; 
         {labels.planPendingCta}
         <ArrowRight aria-hidden className="flip-rtl size-4" />
       </Link>
-      <p className="mt-5 text-caption text-subtle">
-        {ar ? "المخططات الأصلية من كتيّب مول رواسين." : "Original plans from the Rawasin Mall brochure."}
-      </p>
     </div>
   );
 }
@@ -402,10 +397,6 @@ function PlanLightbox({ src, alt, label, zoom, zoomIn, zoomOut, reset, close, la
           style={{ transform: `translate(${offset.x}px, ${offset.y}px) scale(${zoom})` }}
         />
       </div>
-
-      <p className="py-4 text-center text-caption text-white/50">
-        {labels.sourceNote}
-      </p>
     </div>
   );
 }

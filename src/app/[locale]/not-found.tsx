@@ -26,7 +26,7 @@ export default function LocalizedNotFound() {
           {t.eyebrow}
         </p>
 
-        <h1 className="mt-6 font-serif text-[clamp(2.5rem,5vw,3.75rem)] font-normal leading-tight text-ink">
+        <h1 className="mt-6 font-serif text-[clamp(2rem,3.2vw,2.618rem)] font-normal leading-tight text-ink">
           {t.titleLines.join(" ").replace(/\*/g, "")}
         </h1>
 

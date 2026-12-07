@@ -264,7 +264,7 @@ const mall: Section[] = [
     id: "enquire",
     label: L("Enquire", "استفسر"),
     nav: true,
-    parts: [mallView(["gallery", "enquire", "source"])],
+    parts: [mallView(["gallery", "enquire"])],
   },
 ];
 

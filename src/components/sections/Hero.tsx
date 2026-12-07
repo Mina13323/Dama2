@@ -79,7 +79,7 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
 
         <h1
           id="hero-title"
-          className="enter-line mt-6 font-display text-[clamp(2rem,calc(var(--hu)*3.2),3.9rem)] font-normal leading-[1.06] tracking-[-0.01em] text-ink lg:mt-[calc(var(--hu)*2.4)]"
+          className="enter-line mt-6 font-display text-[clamp(2rem,3.2vw,2.618rem)] font-normal leading-[1.06] tracking-[-0.01em] text-ink lg:mt-[calc(var(--hu)*2.4)]"
           style={{ animationDelay: "200ms" }}
         >
           <span className="block">{t.titleLines[0]}</span>
@@ -97,7 +97,7 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
             return (
               <li key={p.title} className={`min-w-0 ${i > 0 ? "border-s border-ink/10 ps-3 sm:ps-5 lg:ps-[calc(var(--u)*1.5)]" : "pe-2"}`}>
                 <Icon aria-hidden className="size-8 text-bronze lg:size-[calc(var(--hu)*3.4)]" strokeWidth={1.4} />
-                <p className="mt-2 font-display text-lead leading-tight text-ink lg:text-[clamp(1.1rem,calc(var(--hu)*2),1.6rem)]">{p.title}</p>
+                <p className="mt-2 font-display text-lead leading-tight text-ink lg:text-[clamp(1.272rem,1.7vw,1.435rem)]">{p.title}</p>
                 <p className="mt-1.5 text-micro font-medium leading-[1.6] tracking-[0.2em] text-muted uppercase rtl:tracking-normal sm:text-micro">{p.caption}</p>
               </li>
             );

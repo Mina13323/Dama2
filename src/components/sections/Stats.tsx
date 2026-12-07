@@ -29,12 +29,12 @@ export function Stats({ dict, band = false }: { dict: Dictionary; band?: boolean
                   key={stat.label}
                   data-reveal="up"
                   style={stagger(i)}
-                  className="flex flex-col lg:border-s lg:border-ink/10 lg:ps-[calc(var(--u)*3.9)] lg:first:border-s-0 lg:first:ps-0"
+                  className="flex flex-col lg:border-s lg:border-ink/10 lg:ps-[calc(var(--u)*3.9)] lg:first:border-s-0 lg:first:ps-0 lg:pe-[calc(var(--u)*1.5)]"
                 >
                   <dt className="order-2 mt-[1.1em] whitespace-pre-line text-caption font-bold leading-[1.45] tracking-[0.1em] text-ink uppercase rtl:tracking-normal">
                     {stat.label}
                   </dt>
-                  <dd className="order-1 font-sans text-[clamp(2.6rem,calc(var(--u)*4.4),4.25rem)] font-medium leading-[0.9] tracking-[-0.03em] text-red-primary">
+                  <dd className="order-1 font-sans text-[clamp(2rem,3.2vw,2.618rem)] font-medium leading-[0.9] tracking-[-0.03em] text-red-primary">
                     {isNumeric(stat.value) ? <Counter value={stat.value} /> : stat.value}
                   </dd>
                   <dd className="order-3 mt-3 whitespace-pre-line text-small leading-[1.55] text-muted">{stat.body}</dd>
@@ -59,7 +59,6 @@ export function Stats({ dict, band = false }: { dict: Dictionary; band?: boolean
             </div>
           )}
         </div>
-        <p className="mt-4 text-caption leading-golden text-muted">{dict.statsSource}</p>
       </div>
     </section>
   );

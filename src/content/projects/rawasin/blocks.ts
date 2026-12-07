@@ -200,7 +200,6 @@ function apartmentsTable(l: Locale, id: string, highlight: string | undefined, w
     head: [t("Type", "النموذج"), t("Bedrooms", "غرف النوم"), t("Area range", "نطاق المساحة"), t("Details", "التفاصيل")],
     rows: models.map((m) => [m.type, String(m.bedrooms), m.area, { text: t("View plan", "عرض المخطط"), link: { ...rawasinLink("residential-apartment", m.id) } }]),
     highlight: highlight ? models.findIndex((m) => m.id === highlight) : undefined,
-    footnote: t("Areas are the ranges published in the Rawasin Compound brochure.", "المساحات هي النطاقات المنشورة في كتيّب كمبوند رواسين."),
   };
 }
 
@@ -336,7 +335,6 @@ export function apartmentsBlocks(l: Locale): BlockSet {
         const [min, max] = rawasinProject.copy.en.models![i].area.match(/[\d.]+/g)!.map(Number);
         return { label: m.type, count: { n: m.bedrooms, label: m.highlights[0] }, min, max, display: m.area, link: { ...rawasinLink("residential-apartment", m.id), label: t("View plan", "عرض المخطط") } };
       }),
-      footnote: t("Areas are the ranges published in the Rawasin Compound brochure.", "المساحات هي النطاقات المنشورة في كتيّب كمبوند رواسين."),
     },
     finishing: {
       kind: "bento", id: "finishing", eyebrow: t("Finishing services", "خدمات التشطيب"), lines: [t("Finishing under", "تشطيب تحت"), t("*DAMA supervision*", "*إشراف داما*")], tone: "white", intro: { span: "big" },
@@ -400,7 +398,6 @@ export function residentialLocationBlocks(l: Locale): BlockSet {
           link: { ...rawasinLink("mall-location"), label: t("Mall location", "موقع المول") },
         },
       ],
-      footnote: t("The brochure lists these destinations within easy reach of the southern expansion of New Sohag. It does not publish travel times or distances.", "يذكر الكتيّب هذه الوجهات ضمن نطاق سهل الوصول من التوسعات الجنوبية لسوهاج الجديدة، ولا ينشر أزمنة أو مسافات الوصول."),
     },
     cta: enquiry(l, "enquire", "residential"),
   };
@@ -515,7 +512,6 @@ export function mallOverviewBlocks(l: Locale): BlockSet {
         { title: t("Finding your way", "التوجيه"), items: [t("Digital information screens and illuminated boards", "شاشات معلومات رقمية ولوحات مضيئة"), t("Information desks at the entrances", "مكاتب استعلامات في المداخل"), t("Clear signage between floors", "إشارات توجيهية واضحة بين الأدوار")] },
         { title: t("For everyone", "للجميع"), items: [t("Audio and tactile signage for people with disabilities", "لافتات صوتية ولمسية لدعم ذوي الهمم"), t("Accessible routes in the parking area", "مسارات ميسرة في منطقة الجراج")] },
       ],
-      footnote: t("Wayfinding, parking and accessibility features are described in the mall's operations plan. Main entrance locations are not specified in the source documents.", "ميزات التوجيه والمواقف وإتاحة الوصول واردة في خطة تشغيل المول. ولا تحدد المستندات المصدرية مواقع المداخل الرئيسية."),
     },
     management: {
       kind: "split", id: "management", eyebrow: t("Management & operations", "الإدارة والتشغيل"), lines: [t("Operated by", "يديره"), t("*ACCORD*", "*ACCORD*")],
@@ -563,7 +559,6 @@ export function masterPlanBlocks(l: Locale): BlockSet {
         { title: t("On the third floor", "بالدور الثالث"), items: [t("Men's and women's WCs", "دورات مياه للرجال والنساء"), t("Cleaning equipment", "معدات نظافة")] },
         { title: t("Movement between levels", "الحركة بين المستويات"), items: [t("Clear signage guides movement between floors", "إشارات توجيهية واضحة لتسهيل الحركة بين الأدوار"), t("Large, separate medical lifts for patient beds", "مصاعد طبية منفصلة كبيرة للأسرة المتحركة"), t("Emergency exits distributed along evacuation routes", "مخارج طوارئ موزعة على مسارات الإخلاء")] },
       ],
-      footnote: t("Main entrance positions and a site-wide circulation diagram are not included in the source documents.", "لا تتضمن المستندات المصدرية مواقع المداخل الرئيسية ولا مخططًا عامًا للحركة داخل الموقع."),
     },
     cta: {
       kind: "cta", id: "explore-plans", eyebrow: t("Floor plans", "مخططات الأدوار"), lines: [t("See each level", "اطّلع على كل مستوى"), t("*in detail*", "*بالتفصيل*")],

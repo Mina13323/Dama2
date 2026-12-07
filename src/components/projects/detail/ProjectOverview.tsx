@@ -46,7 +46,7 @@ export function ProjectOverview({ project, dict, locale }: { project: Project; d
             </p>
           </div>
 
-          <Lines id="overview-title" lines={copy.overview.titleLines} delay={2} className="font-serif text-[clamp(2rem,3.5vw,3rem)] font-normal leading-tight text-ink mt-4" />
+          <Lines id="overview-title" lines={copy.overview.titleLines} delay={2} className="font-serif text-[clamp(1.825rem,2.6vw,2.322rem)] font-normal leading-tight text-ink mt-4" />
           
           {copy.overview.paragraphs.map((para, i) => (
             <p key={i} data-reveal="up" style={stagger(4 + i)} className="mt-5 text-body font-normal leading-golden text-ink-soft">

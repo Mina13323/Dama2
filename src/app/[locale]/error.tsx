@@ -33,7 +33,7 @@ export default function ErrorBoundary({
 
         <p className="mt-6 text-caption font-semibold tracking-wider text-red-primary uppercase">{t.eyebrow}</p>
 
-        <h1 className="mt-3 font-serif text-[clamp(2rem,3.5vw,2.75rem)] font-normal text-ink">
+        <h1 className="mt-3 font-serif text-[clamp(1.825rem,2.6vw,2.322rem)] font-normal text-ink">
           {t.titleLines.join(" ").replace(/\*/g, "")}
         </h1>
 

@@ -69,7 +69,7 @@ function TileView({ tile, locale, i }: { tile: Tile; locale: Locale; i: number }
       <div {...reveal} className={`${tileBase} ${spans[tile.span ?? "sm"]} ${tones[tone]} justify-between p-6 sm:p-7`}>
         <span aria-hidden className={`h-[2px] w-6 ${dark ? "bg-white/60" : "bg-red-primary"}`} />
         <div>
-          <p className={`font-display leading-none tracking-tight ${tile.value.length > 9 && (tile.span ?? "sm") === "sm" ? "text-[clamp(1.6rem,2.4vw,2.2rem)]" : "text-[clamp(2.2rem,3.6vw,3.4rem)]"} ${dark ? "text-white" : "text-red-primary"}`}>
+          <p className={`font-display leading-none tracking-tight ${tile.value.length > 9 && (tile.span ?? "sm") === "sm" ? "text-[clamp(1.435rem,2.1vw,1.825rem)]" : "text-[clamp(2rem,3.2vw,2.618rem)]"} ${dark ? "text-white" : "text-red-primary"}`}>
             <Counter value={tile.value} />
           </p>
           <p className={`mt-3 text-small font-medium leading-snug ${dark ? "text-white/85" : "text-ink/80"}`}>{tile.label}</p>
@@ -83,13 +83,13 @@ function TileView({ tile, locale, i }: { tile: Tile; locale: Locale; i: number }
     return (
       <div {...reveal} className={`${tileBase} ${textSpans[tile.span ?? "wide"]} ${tones[tone]} justify-between gap-6 p-6 sm:p-8`}>
         <div>
-          {tile.title && <h3 className="font-display text-[clamp(1.4rem,2vw,1.9rem)] leading-tight">{tile.title}</h3>}
+          {tile.title && <h3 className="font-display text-[clamp(1.435rem,2.1vw,1.825rem)] leading-tight">{tile.title}</h3>}
           {tile.body && <p className={`mt-3 max-w-md text-body-sm leading-golden ${dark ? "text-white/75" : "text-muted"}`}>{tile.body}</p>}
         </div>
         <div className="grid grid-flow-col gap-2">
           {tile.layers.map((l, k) => (
             <div key={k} className={`rounded-tile px-3 py-4 text-center ${dark ? "bg-white/[0.07]" : "bg-sand"} ${k % 2 ? "opacity-80" : ""}`}>
-              <p className={`font-display text-[clamp(1.5rem,2.4vw,2.2rem)] leading-none ${dark ? "text-white" : "text-red-primary"}`}>{l.value}</p>
+              <p className={`font-display text-[clamp(1.435rem,2.1vw,1.825rem)] leading-none ${dark ? "text-white" : "text-red-primary"}`}>{l.value}</p>
               <p className={`mt-2 text-caption leading-snug ${dark ? "text-white/70" : "text-muted"}`}>{l.label}</p>
             </div>
           ))}
@@ -115,7 +115,7 @@ function TileView({ tile, locale, i }: { tile: Tile; locale: Locale; i: number }
       {tile.tag && (
         <span className={`mb-3 inline-flex self-start rounded-full px-2.5 py-1 text-caption font-semibold ${light ? "bg-white/15 text-white" : "bg-red-soft text-red-primary"}`}>{tile.tag}</span>
       )}
-      {tile.title && <h3 className={`font-display text-[clamp(1.3rem,1.8vw,1.7rem)] leading-tight ${light ? "text-white" : ""}`}>{tile.title}</h3>}
+      {tile.title && <h3 className={`font-display text-[clamp(1.272rem,1.7vw,1.435rem)] leading-tight ${light ? "text-white" : ""}`}>{tile.title}</h3>}
       {tile.body && <p className={`mt-3 max-w-xl text-body-sm leading-golden ${light ? "text-white/85" : "text-muted"}`}>{tile.body}</p>}
       {tile.points && <Points points={tile.points} dark={light} />}
       {tile.link && (

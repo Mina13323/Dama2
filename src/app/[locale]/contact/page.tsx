@@ -59,7 +59,7 @@ export default async function ContactPage({ params }: { params: Params }) {
               id="contact-hero-title"
               mode="enter"
               lines={t.hero.titleLines}
-              className="mt-6 font-serif text-[clamp(2.75rem,5.5vw,4.5rem)] font-normal leading-[1.08] tracking-tight text-ink"
+              className="mt-6 font-serif text-[clamp(2rem,3.2vw,2.618rem)] font-normal leading-[1.08] tracking-tight text-ink"
             />
             <p className="enter-up mt-6 max-w-xl text-body font-normal leading-golden text-ink-soft sm:text-lg" style={{ animationDelay: "500ms" }}>
               {t.hero.body}

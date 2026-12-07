@@ -144,8 +144,8 @@ export function Header({ dict, locale, menu }: { dict: Dictionary; locale: Local
                       window.setTimeout(() => menuRef.current?.querySelector<HTMLElement>("[data-menu-link]")?.focus(), 0);
                     }
                   }}
-                  className={`group relative flex items-center gap-1.5 rounded-full px-4 py-2 text-small font-medium whitespace-nowrap transition-colors hover:text-red-primary xl:text-small ${
-                    menuOpen ? "bg-red-primary/[0.07] text-red-primary" : inDevelopments ? "font-semibold text-ink" : "text-ink/70"
+                  className={`group relative flex items-center gap-1.5 rounded-full px-4 py-2 text-small font-extrabold whitespace-nowrap transition-colors hover:text-red-primary xl:text-small ${
+                    menuOpen ? "bg-red-primary/[0.07] text-red-primary" : "text-ink"
                   }`}
                 >
                   {(menuOpen || inDevelopments) && (
@@ -181,7 +181,7 @@ export function Header({ dict, locale, menu }: { dict: Dictionary; locale: Local
                           <span aria-hidden className="h-[2px] w-3 bg-red-primary" />
                           {M.eyebrow}
                         </p>
-                        <p className="mt-4 font-display text-[clamp(2.4rem,3.4vw,3.4rem)] leading-none text-ink">{M.title}</p>
+                        <p className="mt-4 font-display text-[clamp(2rem,3.2vw,2.618rem)] leading-none text-ink">{M.title}</p>
                         <p className="mt-5 text-body-sm leading-[1.75] text-muted">{M.body}</p>
                         <Link data-menu-link href={featured?.href ?? href("developments", locale)} onClick={() => setMenuOpen(false)} className={`${buttonClass("red", "sm")} mt-7`}>
                           {M.cta}
@@ -195,7 +195,7 @@ export function Header({ dict, locale, menu }: { dict: Dictionary; locale: Local
 
                       <div>
                         <p className="text-caption font-bold tracking-[0.18em] text-red-primary uppercase rtl:tracking-normal">{M.tag}</p>
-                        <p className="mt-3 font-display text-[clamp(1.5rem,2vw,2rem)] leading-tight text-ink">{M.headline}</p>
+                        <p className="mt-3 font-display text-[clamp(1.435rem,2.1vw,1.825rem)] leading-tight text-ink">{M.headline}</p>
                         <p className="mt-4 text-body-sm leading-[1.75] text-muted">{M.description}</p>
                         <div className="mt-6 flex flex-wrap gap-3">
                           {(featured?.branches ?? []).map((b) => [b.id, b.category === "residential" ? House : ShoppingBag, b.category === "residential" ? M.residential : M.commercial, b.href] as const).map(([key, Icon, label, to]) => (
@@ -369,7 +369,7 @@ function DesktopLink({ link }: { link: { href: string; label: string; active: bo
       <Link
         href={link.href}
         aria-current={link.active ? "page" : undefined}
-        className="group relative block rounded-full px-3.5 py-2 text-small font-medium whitespace-nowrap text-ink/70 transition-colors hover:text-red-primary aria-[current=page]:font-semibold aria-[current=page]:text-ink xl:text-small"
+        className="group relative block rounded-full px-3.5 py-2 text-small font-extrabold tracking-[0.01em] whitespace-nowrap text-ink transition-colors hover:text-red-primary aria-[current=page]:text-ink xl:text-small"
       >
         {link.active && (
           <span

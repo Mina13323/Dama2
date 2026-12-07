@@ -19,7 +19,7 @@ export function UnitTypeDetail({ locale, unit }: { locale: Locale; unit: UnitTyp
     <section className="bg-charcoal py-section text-white sm:py-section-lg">
       <div className="frame-wide grid gap-10 lg:grid-cols-13">
         <article className="lg:col-span-8">
-          <h2 className="font-display text-3xl sm:text-4xl">{u.title}</h2>
+          <h2 className="font-display text-title-lg sm:text-title-xl">{u.title}</h2>
           <p className="mt-5 text-body-sm leading-golden text-white/75">{u.body}</p>
           <ul className="mt-6 space-y-2.5">
             {u.points.map((p) => (

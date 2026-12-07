@@ -71,6 +71,17 @@ export { careerPositions, getCareerPositions, getCareerPosition } from "./career
 export const contactVerified = false;
 export const socialVerified = false;
 export const legalVerified = false;
+
+/** Contact details supplied by DAMA (footer). Independent of the legacy `contact` block below. */
+export const officialContact = {
+  hotline: "19429",
+  phone: "01001445148",
+  email: "contact@damadev.com",
+  offices: [
+    { id: "cairo", label: { en: "Head Office · Cairo", ar: "المقر الرئيسي · القاهرة" }, mapUrl: "https://www.google.com/maps?q=30.0137319,31.435488&z=17&hl=en" },
+    { id: "sohag", label: { en: "Sohag Office", ar: "مكتب سوهاج" }, mapUrl: "https://maps.app.goo.gl/F6EzswBVSh8d9RMw8?g_st=awb" },
+  ],
+};
 export const contact = {
   phone: "+20 2 2810 5000",
   email: "info@damadevelopments.com",
@@ -78,6 +89,8 @@ export const contact = {
   address: "Road 90, North Investors Area, New Cairo, Egypt",
   addressAr: "شارع التسعين، منطقة المستثمرين الشمالية، القاهرة الجديدة، مصر",
   mapUrl: "https://maps.google.com/?q=New+Cairo+Egypt",
+  /** WhatsApp number, digits only with country code. Placeholder: set to the sales WhatsApp line once DAMA confirms it. */
+  whatsapp: "201001445148",
   workingHours: "Sunday – Thursday, 9:00 AM – 6:00 PM (EET)",
   workingHoursAr: "الأحد – الخميس، 9:00 صباحًا – 6:00 مساءً (توقيت القاهرة)",
 };

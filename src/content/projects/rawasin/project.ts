@@ -61,7 +61,7 @@ export const rawasinProject: ProjectInfo = {
     ],
   },
   masterPlan: { image: asset("/images/rawasin/gallery/residential/rawasin-34-masterplan-top-lg.webp") },
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=New+Sohag%2C+Sohag%2C+Egypt",
+  mapUrl: "https://maps.app.goo.gl/XCHkWUUo8zKWQ45q9?g_st=aw",
   copy: {
     en: {
       location: "New Sohag, Upper Egypt",

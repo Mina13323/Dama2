@@ -36,7 +36,7 @@ export function ApartmentShowcase({
 }: {
   idBase: string;
   models: ShowcaseModel[];
-  labels: { eyebrow: string; lines: string[]; body?: string; area: string; highlights: string; enquire: string; planNote: string; planAlt: string };
+  labels: { eyebrow: string; lines: string[]; body?: string; area: string; highlights: string; enquire: string; planAlt: string };
   enquireHref: string;
 }) {
   const cards = useRef<(HTMLDivElement | null)[]>([]);
@@ -123,7 +123,7 @@ export function ApartmentShowcase({
                   {/* Copy */}
                   <div className="flex flex-col p-7 sm:p-9 lg:col-span-5 lg:overflow-hidden lg:p-10">
                     <div className="flex items-start justify-between gap-4">
-                      <span className="font-display text-[clamp(2.6rem,4vw,4rem)] leading-[0.85] text-transparent [-webkit-text-stroke:1.5px_var(--color-red-primary)]" aria-hidden>
+                      <span className="font-display text-[clamp(2rem,3.2vw,2.618rem)] leading-[0.85] text-transparent [-webkit-text-stroke:1.5px_var(--color-red-primary)]" aria-hidden>
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="mt-2 flex items-center gap-1.5 rounded-full bg-red-soft px-3 py-1.5 text-small font-semibold text-red-primary">
@@ -135,7 +135,7 @@ export function ApartmentShowcase({
                         {m.bedroomsLabel}
                       </span>
                     </div>
-                    <h3 className="mt-4 font-display text-[clamp(1.6rem,2.4vw,2.2rem)] leading-tight text-ink">{m.type}</h3>
+                    <h3 className="mt-4 font-display text-[clamp(1.435rem,2.1vw,1.825rem)] leading-tight text-ink">{m.type}</h3>
                     <p className="mt-1 text-body-sm text-muted">{m.name}</p>
 
                     {/* Size among all layouts */}
@@ -167,7 +167,6 @@ export function ApartmentShowcase({
                     >
                       <Image src={m.plan} alt={`${m.type} — ${labels.planAlt}`} fill sizes="(min-width:1024px) 58vw, 100vw" className="object-contain p-6 sm:p-8 lg:px-12 lg:py-16" />
                     </div>
-                    <p className="absolute inset-x-6 bottom-4 text-caption text-subtle sm:inset-x-10">{labels.planNote}</p>
                   </div>
                 </article>
               </div>

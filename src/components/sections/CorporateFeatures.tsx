@@ -18,7 +18,7 @@ export function MallFeature({ locale }: { locale: Locale }) {
             <span className="h-[2px] w-5 rounded-full bg-red-primary" aria-hidden />
             {ar ? "وجهة مميزة" : "Featured Destination"}
           </p>
-          <h2 id="mall-feature-title" className="mt-5 font-display text-[clamp(2.4rem,4.2vw,4.25rem)] leading-[1.05] text-white">
+          <h2 id="mall-feature-title" className="mt-5 font-display text-[clamp(2rem,3.2vw,2.618rem)] leading-[1.05] text-white">
             {ar ? "اكتشف مول" : "Discover"}{" "}
             <span className="italic text-red-light">{ar ? "رواسين" : "Rawasin Mall"}</span>
           </h2>
@@ -52,9 +52,6 @@ export function MallFeature({ locale }: { locale: Locale }) {
             className="object-cover object-center"
           />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-charcoal/50 via-transparent to-transparent lg:bg-gradient-to-r" />
-          <div className="absolute bottom-5 start-5 rounded-full border border-white/25 bg-charcoal/70 px-4 py-2 text-caption font-semibold tracking-wider text-white/80 backdrop-blur sm:bottom-8 sm:start-8">
-            {ar ? "سوهاج الجديدة · صعيد مصر" : "NEW SOHAG · UPPER EGYPT"}
-          </div>
         </div>
       </div>
     </section>

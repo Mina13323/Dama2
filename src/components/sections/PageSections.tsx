@@ -207,7 +207,7 @@ export function PageSections({
                   <dl className={`mt-12 grid gap-5 sm:grid-cols-2 ${b.items.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
                     {b.items.map((f, i) => (
                       <div key={f.label} data-reveal="fade" style={stagger(i)} className={dark ? darkCard : card}>
-                        <dd className="font-display text-[clamp(1.9rem,2.6vw,2.6rem)] leading-tight text-red-primary" dir="auto">{f.value}</dd>
+                        <dd className="font-display text-[clamp(1.825rem,2.6vw,2.322rem)] leading-tight text-red-primary" dir="auto">{f.value}</dd>
                         <dt className={`mt-3 text-body-sm font-semibold ${dark ? "text-white" : "text-ink"}`}>{f.label}</dt>
                         {f.note && <p className={`mt-1.5 text-small leading-golden ${dark ? "text-white/60" : "text-muted"}`}>{f.note}</p>}
                       </div>
@@ -235,7 +235,7 @@ export function PageSections({
                         )}
                         <div className={c.image ? "flex flex-1 flex-col px-6 pb-7 pt-4" : "contents"}>
                         {c.tag && <span className="w-fit rounded-full bg-red-soft px-3.5 py-1 text-small font-medium text-red-primary">{c.tag}</span>}
-                        <h3 className={`${c.tag ? "mt-4" : ""} font-display text-[1.6rem] leading-tight ${dark ? "text-white" : "text-ink"}`}>{c.title}</h3>
+                        <h3 className={`${c.tag ? "mt-4" : ""} font-display text-title leading-tight ${dark ? "text-white" : "text-ink"}`}>{c.title}</h3>
                         <p className={`mt-3 text-body-sm leading-[1.7] ${dark ? "text-white/70" : "text-ink-soft"}`}>{c.body}</p>
                         {c.points && (
                           <ul className="mt-4 space-y-2">
@@ -274,7 +274,7 @@ export function PageSections({
                         {g.tag && (
                           <span className={`inline-block rounded-full px-3.5 py-1 text-small font-medium ${g.tagTone === "pending" ? "bg-sand text-muted" : "bg-red-soft text-red-primary"}`}>{g.tag}</span>
                         )}
-                        <h3 className={`${g.tag ? "mt-4" : ""} font-display text-[1.35rem] leading-tight ${dark ? "text-white" : "text-ink"}`}>{g.title}</h3>
+                        <h3 className={`${g.tag ? "mt-4" : ""} font-display text-title-xs leading-tight ${dark ? "text-white" : "text-ink"}`}>{g.title}</h3>
                         <ul className="mt-4 space-y-2.5">
                           {g.items.map((item) => (
                             <li key={item} className={`flex items-start gap-2.5 text-body-sm leading-golden ${dark ? "text-white/75" : "text-ink-soft"}`}>

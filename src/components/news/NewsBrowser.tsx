@@ -132,7 +132,7 @@ export function NewsBrowser({
                 </span>
               </div>
 
-              <h2 className="mt-4 font-serif text-[clamp(1.75rem,2.5vw,2.5rem)] font-normal leading-tight text-ink transition-colors group-hover:text-red-primary">
+              <h2 className="mt-4 font-serif text-[clamp(1.825rem,2.6vw,2.322rem)] font-normal leading-tight text-ink transition-colors group-hover:text-red-primary">
                 <Link
                   href={`/${locale}/news/${featured.slug}`}
                   className="after:absolute after:inset-0 focus-visible:outline-none"
@@ -241,7 +241,7 @@ export function NewsBrowser({
                 {labels.pressBox.eyebrow}
               </p>
             </div>
-            <h2 className="mt-3 font-serif text-[clamp(1.75rem,2.8vw,2.5rem)] font-normal text-white">{labels.pressBox.title}</h2>
+            <h2 className="mt-3 font-serif text-[clamp(1.825rem,2.6vw,2.322rem)] font-normal text-white">{labels.pressBox.title}</h2>
             <p className="mt-3 text-body-sm leading-golden text-white/70">{labels.pressBox.body}</p>
           </div>
           <div className="mt-6 lg:mt-0 shrink-0">

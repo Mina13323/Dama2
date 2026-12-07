@@ -24,7 +24,7 @@ export function AboutWork({ locale }: { locale: Locale }) {
             <span aria-hidden className="h-[2px] w-5 bg-red-primary" />
             {b.eyebrow}
           </p>
-          <h2 id={`${b.id}-title`} className="mt-5 font-display text-[clamp(2.4rem,4vw,4.2rem)] leading-[1.1] text-ink">
+          <h2 id={`${b.id}-title`} className="mt-5 font-display text-[clamp(2rem,3.2vw,2.618rem)] leading-[1.1] text-ink">
             {b.lines.map((line) => (
               <span key={line} className="block">
                 <Accent text={line} />
