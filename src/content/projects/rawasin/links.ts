@@ -1,6 +1,6 @@
 /**
  * Named places on the Rawasin pages, used by Rawasin copy and components to link
- * across the hub, residential and mall pages. Anchors match the section and tab
+ * between sections of the Rawasin page. Anchors match the section and tab
  * ids declared in ./index.ts (checked by scripts/test-integrity.ts).
  *
  * Client-safe: imports only route helpers, never the registry.
@@ -9,30 +9,28 @@ import type { Locale } from "../../index";
 import { projectHref, type ProjectTarget } from "@/lib/routes";
 
 const project = "rawasin";
-const hub = (anchor?: string): ProjectTarget => ({ project, anchor });
-const res = (anchor?: string): ProjectTarget => ({ project, branch: "residential", anchor });
-const mall = (anchor?: string): ProjectTarget => ({ project, branch: "mall", anchor });
+const at = (anchor?: string): ProjectTarget => ({ project, anchor });
 
 const places = {
-  rawasin: () => hub(),
-  commercial: () => hub("commercial"),
-  residential: () => res(),
-  "residential-architecture": () => res("architecture"),
-  "residential-lifestyle": () => res("lifestyle"),
-  "residential-apartments": () => res("apartments"),
-  "residential-apartment": (type?: string) => res(`apartments-${type}`),
-  "residential-location": () => res("location"),
-  mall: () => mall(),
-  "mall-master-plan": () => mall("master-plan"),
-  "mall-floors": () => mall("floors"),
-  "mall-floor": (floor?: string) => mall(`floors-${floor}`),
-  "mall-units": () => mall("units"),
-  "mall-unit": (unit?: string) => mall(`units-${unit}`),
-  "mall-medical": () => mall("medical"),
-  "mall-lifestyle": () => mall("lifestyle"),
-  "mall-operations": () => mall("operations"),
-  "mall-partners": () => mall("partners"),
-  "mall-location": () => mall("location"),
+  rawasin: () => at(),
+  commercial: () => at("mall"),
+  residential: () => at("apartments"),
+  "residential-architecture": () => at("architecture"),
+  "residential-lifestyle": () => at("amenities"),
+  "residential-apartments": () => at("apartments"),
+  "residential-apartment": (type?: string) => at(`apartments-${type}`),
+  "residential-location": () => at("location"),
+  mall: () => at("mall"),
+  "mall-master-plan": () => at("mall"),
+  "mall-floors": () => at("floors"),
+  "mall-floor": (floor?: string) => at(`floors-${floor}`),
+  "mall-units": () => at("units"),
+  "mall-unit": (unit?: string) => at(`units-${unit}`),
+  "mall-medical": () => at("mall-services"),
+  "mall-lifestyle": () => at("mall-services"),
+  "mall-operations": () => at("mall-services"),
+  "mall-partners": () => at("partners"),
+  "mall-location": () => at("location"),
 } satisfies Record<string, (param?: string) => ProjectTarget>;
 
 export type RawasinPlace = keyof typeof places;

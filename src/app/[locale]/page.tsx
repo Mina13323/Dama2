@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
 import { CorporateHeroJsonLd } from "@/components/CorporateHeroJsonLd";
-import { Discover } from "@/components/sections/Discover";
-import { FinalCta } from "@/components/sections/FinalCta";
 import { Hero } from "@/components/sections/Hero";
-import { MallFeature } from "@/components/sections/CorporateFeatures";
-import { Lifestyle } from "@/components/sections/Lifestyle";
-import { News } from "@/components/sections/News";
 import { Projects } from "@/components/sections/Projects";
 import { Stats } from "@/components/sections/Stats";
 import { Story } from "@/components/sections/Story";
@@ -38,13 +33,8 @@ export default async function HomePage({ params }: { params: Params }) {
       <Hero {...props} />
       <Stats dict={dict} />
       <Story {...props} />
-      <Discover locale={locale} />
       <Projects {...props} />
-      <MallFeature locale={locale} />
-      <Lifestyle {...props} />
       <Values {...props} />
-      <News {...props} />
-      <FinalCta {...props} />
     </>
   );
 }

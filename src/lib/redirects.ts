@@ -20,12 +20,16 @@ const at = (place: RawasinPlace, param?: string) => projectPath(rawasinLink(plac
 /** Served under every locale: /en<from> → /en<to>, /ar<from> → /ar<to>. */
 export const localeRedirects: Redirect[] = [
   // Pre-"developments" project URLs.
-  { from: "/projects", to: pagePath("developments") },
+  // The developments index and the residential / mall pages are now one Rawasin page.
+  { from: "/developments", to: at("rawasin") },
+  { from: `${R}/residential`, to: at("residential") },
+  { from: `${R}/mall`, to: at("mall") },
+  { from: "/projects", to: at("rawasin") },
   { from: "/projects/rawasin", to: at("rawasin") },
   { from: "/projects/rwasin", to: at("rawasin") },
   { from: "/projects/rawasin/mall", to: at("mall") },
-  { from: "/projects/dama-residence", to: pagePath("developments") },
-  { from: "/projects/dama-view", to: pagePath("developments") },
+  { from: "/projects/dama-residence", to: at("rawasin") },
+  { from: "/projects/dama-view", to: at("rawasin") },
   { from: "/terms-of-use", to: pagePath("terms") },
   // Forms now confirm inline.
   { from: "/thank-you", to: pagePath("contact") },
@@ -51,8 +55,9 @@ export const rootRedirects: Redirect[] = [
   { from: "/about", to: pagePath("about") },
   { from: "/careers", to: pagePath("careers") },
   { from: "/contact", to: pagePath("contact") },
+  { from: "/developments", to: at("rawasin") },
   { from: "/news", to: pagePath("news") },
   { from: "/privacy-policy", to: pagePath("privacy") },
-  { from: "/projects", to: pagePath("developments") },
+  { from: "/projects", to: at("rawasin") },
   { from: "/terms-of-use", to: pagePath("terms") },
 ];

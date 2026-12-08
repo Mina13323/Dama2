@@ -11,9 +11,9 @@ import { res } from "@/content/assets";
 
 export function Footer({ dict, locale, menu }: { dict: Dictionary; locale: Locale; menu: ProjectMenu }) {
   const t = dict.footer;
-  // Helpful Links: company pages (minus the developments index, which sits under Our Developments) + contact.
+  // Helpful Links: company pages + contact.
   const helpful = [
-    ...footerGroups.find((x) => x.id === "company")!.links.filter((l) => l.key !== "developments"),
+    ...footerGroups.find((x) => x.id === "company")!.links,
     ...footerGroups.find((x) => x.id === "contact")!.links,
   ].map((l) => ({ id: l.key as string, href: href(l.key, locale), label: leafLabel(l, locale) }));
   const headCls = "text-small font-bold tracking-[0.12em] text-white uppercase rtl:tracking-normal";
@@ -87,11 +87,6 @@ export function Footer({ dict, locale, menu }: { dict: Dictionary; locale: Local
               {menu.map((p) => (
                 <li key={p.slug}>
                   <Link href={p.href} className={linkCls}>{p.name}</Link>
-                </li>
-              ))}
-              {menu.flatMap((p) => p.branches.filter((b) => b.id === "mall")).map((b) => (
-                <li key={b.href}>
-                  <Link href={b.href} className={linkCls}>{b.label}</Link>
                 </li>
               ))}
             </ul>

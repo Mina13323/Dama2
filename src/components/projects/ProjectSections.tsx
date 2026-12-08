@@ -18,6 +18,8 @@ import { ProjectInquiry } from "./detail/ProjectInquiry";
 import { ProjectLifestyle } from "./detail/ProjectLifestyle";
 import { ProjectOverview } from "./detail/ProjectOverview";
 import { RawasinArchitecture, RawasinClubhouse, RawasinMosque, RawasinPartners, RawasinSmart } from "./detail/RawasinStory";
+import { RawasinHero } from "./RawasinHero";
+import { RawasinWalkthrough } from "./RawasinWalkthrough";
 import { Chapters } from "./Chapters";
 import { Tabs } from "./Tabs";
 import { VideoShowcase } from "./detail/VideoShowcase";
@@ -29,6 +31,8 @@ type Ctx = { project: Project; locale: Locale; dict: Dictionary };
  * A new project only needs an entry here when generic parts are not enough.
  */
 const custom: Record<string, (ctx: Ctx, props: Record<string, unknown>) => ReactNode> = {
+  "rawasin.hero": ({ locale }) => <RawasinHero locale={locale} />,
+  "rawasin.walkthrough": ({ locale }) => <RawasinWalkthrough locale={locale} />,
   "rawasin.architecture": ({ locale }) => <RawasinArchitecture locale={locale} />,
   "rawasin.smart": ({ locale }) => <RawasinSmart locale={locale} />,
   "rawasin.clubhouse": ({ locale }) => <RawasinClubhouse locale={locale} />,

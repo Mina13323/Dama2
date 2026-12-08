@@ -215,3 +215,36 @@ export function SectionIntro({
     </div>
   );
 }
+
+/** The two shapes of the DAMA "د" mark, traced from the brand file (viewBox 0 0 71.2 90.25). */
+export const MARK_PATHS = [
+  "M22.9 0.08A71.2 71.2 0 0 1 71.2 67.5V90.25H0V67.5H48.4A48.4 48.4 0 0 0 22.9 24.86Z",
+  "M0 19.1A48.4 48.4 0 0 1 22.3 24.54V50H0Z",
+];
+
+export function LogoMark({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 71.2 90.25" className={className}>
+      {MARK_PATHS.map((d) => (
+        <path key={d} d={d} fill="currentColor" />
+      ))}
+    </svg>
+  );
+}
+
+/** The mark's outer outline without its inner cut, so a face is never hidden. */
+const MARK_OUTLINE = ["M0 19.1A48.4 48.4 0 0 1 22.9 0.08A71.2 71.2 0 0 1 71.2 67.5V90.25H0Z"];
+
+/** A photograph cut to the shape of the DAMA mark (`solid` keeps only its outline). `id` must be unique on the page. */
+export function MarkImage({ id, src, alt, className, solid }: { id: string; src: string; alt: string; className?: string; solid?: boolean }) {
+  return (
+    <svg viewBox="0 0 71.2 90.25" role="img" aria-label={alt} className={className}>
+      <clipPath id={id}>
+        {(solid ? MARK_OUTLINE : MARK_PATHS).map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </clipPath>
+      <image href={src} width="71.2" height="90.25" preserveAspectRatio="xMidYMid slice" clipPath={`url(#${id})`} />
+    </svg>
+  );
+}

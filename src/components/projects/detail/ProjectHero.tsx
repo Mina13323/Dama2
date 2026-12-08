@@ -13,7 +13,7 @@ export function ProjectHero({ project, dict, locale }: { project: Project; dict:
       id="project-title"
       top={
         <>
-          <Link href={`/${locale}/developments`} className="group inline-flex min-h-11 items-center gap-2 text-small font-semibold text-red-primary transition-colors hover:text-red-dark">
+          <Link href={`/${locale}/developments/${project.slug}`} className="group inline-flex min-h-11 items-center gap-2 text-small font-semibold text-red-primary transition-colors hover:text-red-dark">
             <ArrowLeft aria-hidden className="flip-rtl size-4 transition-transform duration-200 group-hover:-translate-x-1 rtl:group-hover:translate-x-1" />
             <span>{t.back}</span>
           </Link>

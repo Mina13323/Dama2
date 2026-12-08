@@ -70,7 +70,7 @@ export function Discover({ locale }: { locale: Locale }) {
               <Link href={`${base}/${to}`} className="group flex h-full flex-col rounded-card border border-border bg-canvas px-7 py-6 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-red-primary/40">
                 <span className="text-small font-medium text-red-primary" dir="ltr">0{i + 1}</span>
                 <div className="mt-5 flex items-center gap-5">
-                  <Icon aria-hidden className="size-12 shrink-0 text-bronze" strokeWidth={1.2} />
+                  <Icon aria-hidden className="size-12 shrink-0 text-red-primary" strokeWidth={1.2} />
                   <span aria-hidden className="h-14 w-px shrink-0 bg-ink/10" />
                   <div className="min-w-0 flex-1">
                     <h3 className="font-serif text-title-sm leading-tight text-ink">{title}</h3>

@@ -3,16 +3,14 @@ import Link from "next/link";
 import { ArrowRight, MapPin, MoveRight, Navigation } from "lucide-react";
 import type { Dictionary, Locale } from "@/content";
 import { mallAreaMapUrl, mallImages, rawasinMall, unitTypeIds, type FloorId } from "@/content/projects/rawasin/mall";
-import { Breadcrumbs, ButtonLink, SectionIntro } from "@/components/ui";
+import { ButtonLink, SectionIntro } from "@/components/ui";
 import { ProjectGallery } from "@/components/projects/detail/ProjectGallery";
 import { InquiryForm } from "@/components/projects/detail/InquiryForm";
 import { stagger } from "@/components/motion/Lines";
 import { FloorExplorer } from "./FloorExplorer";
-import { projectCrumbs } from "@/lib/routes";
 import { VideoShowcase } from "@/components/projects/detail/VideoShowcase";
 import { mallDayGallery, mallNightGallery, rawasinVideos } from "@/content/projects/rawasin/media";
 import { partnerLogoAt } from "@/content/assets";
-import { CurvedHero } from "@/components/media/CurvedHero";
 import { rawasinHref } from "@/content/projects/rawasin/links";
 
 export type MallSection =
@@ -35,6 +33,7 @@ export function MallPageView({ locale, dict, plans, sections, floorIds }: Props)
   const ar = locale === "ar";
   const base = `/${locale}`;
   const enquirySubjects = {
+    "rawasin-residential": ar ? "الوحدات السكنية" : "Residential Homes",
     "rawasin-mall": t.hero.name,
     "rawasin-mall-retail": ar ? "الوحدات التجارية" : "Retail Units",
     "rawasin-mall-medical": ar ? "الوحدات الطبية" : "Medical Units",
@@ -45,42 +44,6 @@ export function MallPageView({ locale, dict, plans, sections, floorIds }: Props)
 
   return (
     <div className="bg-cream">
-      {/* ---------- Hero ---------- */}
-      {show("hero") && (
-        <>
-      <CurvedHero
-        id="mall-hero-title"
-        top={<Breadcrumbs items={projectCrumbs(locale, { slug: "rawasin", name: locale === "ar" ? "رواسين" : "Rawasin" }, { id: "mall", label: t.hero.name })} />}
-        eyebrow={t.hero.eyebrow}
-        title={
-          <>
-            <span className="block" dir="ltr">{t.hero.name}</span>
-            <span className="mt-2 block font-display text-[clamp(1.435rem,2.1vw,1.825rem)] italic text-red-primary">{t.hero.tagline}</span>
-          </>
-        }
-        body={
-          <>
-            <p>{t.hero.description}</p>
-            <ul className="mt-6 grid gap-x-6 gap-y-2.5 text-body-sm text-ink sm:grid-cols-2">
-              {t.hero.points.map((p) => (
-                <li key={p} className="flex items-start gap-2.5">
-                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-red-primary" aria-hidden />
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </>
-        }
-        image={mallImages.hero}
-        imageAlt={t.hero.imageAlt}
-      >
-        <ButtonLink href={rawasinHref("mall-floors", locale)}>{t.hero.primaryCta}</ButtonLink>
-        <ButtonLink href="#enquire" variant="outline">{t.hero.secondaryCta}</ButtonLink>
-      </CurvedHero>
-
-
-        </>
-      )}
       {/* ---------- About ---------- */}
       {show("about") && (
         <>
@@ -475,16 +438,13 @@ export function MallPageView({ locale, dict, plans, sections, floorIds }: Props)
         <div className="frame-wide grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionIntro id="mall-enquire-title" eyebrow={t.cta.eyebrow} lines={t.cta.titleLines} body={t.cta.body} />
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={`${base}/developments/rawasin`} variant="outline">{t.cta.secondary}</ButtonLink>
-            </div>
             <p className="mt-8 rounded-tile border border-border bg-canvas p-5 text-small leading-golden text-muted">
               {t.unitTypes.disclaimer}
             </p>
           </div>
           <div className="rounded-card border border-border bg-canvas p-6 shadow-sm sm:p-9 lg:col-span-7">
             <InquiryForm
-              project="rawasin-mall"
+              project="rawasin"
               locale={locale}
               labels={dict.projectDetail.inquiry}
               subjects={enquirySubjects}

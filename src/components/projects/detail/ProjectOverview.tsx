@@ -41,7 +41,7 @@ export function ProjectOverview({ project, dict, locale }: { project: Project; d
         <div className="order-1 lg:order-2 lg:col-span-6">
           <div data-reveal="fade" style={stagger(1)} className="flex items-center gap-3">
             <span className="h-[2px] w-4 rounded-full bg-red-primary" aria-hidden />
-            <p className="text-micro font-medium tracking-[0.28em] text-muted uppercase rtl:tracking-normal">
+            <p className="text-small font-bold tracking-[0.16em] text-red-primary uppercase rtl:tracking-normal">
               {fill(dict.projectDetail.aboutEyebrow, { name: project.name })}
             </p>
           </div>

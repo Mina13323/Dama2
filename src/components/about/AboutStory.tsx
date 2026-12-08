@@ -60,7 +60,7 @@ export function AboutStory({ dict }: { dict: Dictionary }) {
               const Icon = principleIcons[i] ?? Layers;
               return (
                 <li key={p.title} data-reveal="up" style={stagger(2 + i)} className={`px-4 first:ps-0 ${i > 0 ? "sm:border-s sm:border-ink/12" : ""} ${i % 2 === 1 ? "border-s border-ink/12 sm:border-s" : ""}`}>
-                  <Icon aria-hidden className="size-10 text-bronze" strokeWidth={1.3} />
+                  <Icon aria-hidden className="size-10 text-red-primary" strokeWidth={1.3} />
                   <p className="mt-3 text-lead font-semibold text-ink">{p.title}</p>
                   <p className="mt-1.5 text-body-sm leading-snug text-muted">{p.caption}</p>
                 </li>

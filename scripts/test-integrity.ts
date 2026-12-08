@@ -78,7 +78,7 @@ for (const p of allProjects) {
 }
 const rawasin = getProject("rawasin")!;
 assert(rawasin.copy.en.components.some((c) => c.href === "mall"), "Rawasin Mall is a component of Rawasin, not a separate development");
-assert(rawasin.branches.map((b) => b.id).join(",") === "residential,mall", "Rawasin has two branches: residential and mall");
+assert(rawasin.branches.length === 0, "Rawasin residential and mall share one page");
 assert(rawasin.copy.en.facts.length > 0, "Rawasin publishes brochure-confirmed facts");
 assert(rawasin.copy.en.facts.every((f) => !/\d+\s*%/.test(f.value)), "No unapproved percentage claims on Rawasin");
 const categories = availableCategories();
@@ -137,7 +137,7 @@ assert(places.every((pl) => reaches(rawasinLink(pl))), "Every named Rawasin plac
 assert(floorIds.every((f) => reaches(rawasinLink("mall-floor", f))) && unitTypeIds.every((u) => reaches(rawasinLink("mall-unit", u))), "Every floor and unit type has its own mall tab");
 assert(rawasin.copy.en.models!.every((m) => reaches(rawasinLink("residential-apartment", m.id))), "Every apartment type has its own residential card");
 const menu = projectMenu("en");
-assert(menu.length === projects.length && menu.every((m) => m.branches.length > 0 && m.branches.every((b) => b.links.length > 0)), "Header/footer menu lists every project branch with its sections");
+assert(menu.length === projects.length, "Header/footer menu lists every project");
 
 // Redirects: retired URLs never shadow a live page, and always land on one.
 const live = new Set([...staticPagePaths(), ...pageAnchors.keys()]);

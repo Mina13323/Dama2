@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ProjectHubHero } from "@/components/projects/ProjectHubHero";
 import { ProjectSections } from "@/components/projects/ProjectSections";
 import { getDictionary, isLocale, locales, type Locale } from "@/content";
 import { getProject, projects } from "@/content/projects";
@@ -34,7 +33,6 @@ export default async function ProjectHubPage({ params }: { params: Params }) {
       sections={project.hub}
       locale={locale}
       dict={dict}
-      header={<ProjectHubHero project={project} locale={locale} />}
       nav={false}
     />
   );

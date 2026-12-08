@@ -2,20 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { ArrowLeft, ArrowRight, Layers, Leaf } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, Layers, Leaf, Pause, Play } from "lucide-react";
 import type { Dictionary, Locale } from "@/content";
 import { images } from "@/content/site";
 import { splitInTwo } from "@/lib/text";
 import { buttonClass } from "@/components/ui";
 
 /**
- * Hero. On lg+ every shape is placed in frame units (--u, see globals.css)
- * measured from the reference mockup; the frame spans the full screen width; the section is 69.5u tall, so it always fits the screen height:
- *   red dome   32 → 57.4u × 7.7 → 39u     (behind panel and image)
- *   panel      4.4 → 39u  × 13.5 → 68u    (rounded top-right corner cuts the dome)
- *   image      41.5 → 98.9u × 11.4 → 68u  (sweeping 20.6u top-left corner)
- *   red pill   93.4 → 98.9u × 29.4 → 50.4u (over the image's right edge)
+ * Hero. On lg+ the text panel and image are placed in frame units (--u, see globals.css).
+ * Slides cross-fade on their own, pause on request and never auto-advance under reduced motion.
  */
 /** Arch glyph (no equivalent in the icon set): the Heritage pillar. */
 function ArchIcon({ className }: { className?: string }) {
@@ -32,9 +28,15 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const t = dict.hero;
   const slides = images.heroSlides;
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [eyebrowA, eyebrowB] = splitInTwo(t.eyebrow);
 
   const go = (step: number) => setActive((i) => (i + step + slides.length) % slides.length);
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setActive((i) => (i + 1) % slides.length), 6000);
+    return () => window.clearInterval(timer);
+  }, [paused, active, slides.length]);
   const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
@@ -42,21 +44,6 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
       aria-labelledby="hero-title"
       className="relative isolate overflow-hidden bg-sand px-4 pb-10 pt-24 sm:px-8 lg:h-[calc(var(--hu)*69.5)] lg:p-0"
     >
-      {/* Stone shapes (lg) */}
-      <div aria-hidden className="pointer-events-none absolute start-[calc(var(--u)*25)] -top-[calc(var(--hu)*2)] -z-10 hidden h-[calc(var(--hu)*36)] w-[calc(var(--u)*47)] rounded-[calc(var(--hu)*5)] bg-[#ECEAE6] lg:block" />
-      <div aria-hidden className="pointer-events-none absolute start-[calc(var(--u)*44)] top-[calc(var(--hu)*5.5)] -z-10 hidden h-[calc(var(--hu)*22)] w-[calc(var(--u)*26.6)] rounded-t-[calc(var(--hu)*13)] bg-[#E3E1DC] lg:block" />
-      <div aria-hidden className="pointer-events-none absolute end-0 top-[calc(var(--hu)*10.5)] -z-10 hidden h-[calc(var(--hu)*18)] w-[calc(var(--u)*15.5)] rounded-ss-[calc(var(--hu)*5)] bg-[#E9E7E3] lg:block" />
-      <div aria-hidden className="pointer-events-none absolute start-0 top-[calc(var(--hu)*43.5)] -z-10 hidden h-[calc(var(--hu)*25)] w-[calc(var(--u)*4)] rounded-se-[calc(var(--hu)*4)] border-y border-e border-[#E1DFDA] bg-[#EFEDE9] lg:block" />
-
-      {/* Red dome, partly hidden by the panel and the image */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute start-[calc(var(--u)*32)] top-[calc(var(--hu)*7.7)] hidden h-[calc(var(--hu)*31.3)] w-[calc(var(--u)*25.4)] rounded-b-[calc(var(--hu)*3)] rounded-t-full bg-gradient-to-br from-red-bright via-red-primary to-red-deep lg:block"
-      />
-
-      {/* Panel step: below the dome the panel widens to run under the image's curved edge */}
-      <div aria-hidden className="pointer-events-none absolute start-[calc(var(--u)*30)] top-[calc(var(--hu)*37)] z-10 hidden h-[calc(var(--hu)*31)] w-[calc(var(--u)*14)] rounded-[calc(var(--hu)*3)] bg-canvas lg:block" />
-
       {/* Text panel */}
       <div className="relative z-10 overflow-hidden rounded-card bg-canvas px-6 py-10 shadow-lift sm:px-10 lg:absolute lg:start-[calc(var(--u)*4.4)] lg:top-[calc(var(--hu)*13.5)] lg:flex lg:h-[calc(var(--hu)*54.5)] lg:w-[calc(var(--u)*34.6)] lg:flex-col lg:rounded-[calc(var(--hu)*3)] lg:rounded-se-[calc(var(--hu)*7.4)] lg:px-[calc(var(--u)*2.7)] lg:pb-[calc(var(--hu)*4)] lg:pt-[calc(var(--hu)*3.2)]">
         {/* Soft arcade motif in the panel's top corner (decorative, drawn, not a photo) */}
@@ -96,7 +83,7 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
             const Icon = pillarIcons[i];
             return (
               <li key={p.title} className={`min-w-0 ${i > 0 ? "border-s border-ink/10 ps-3 sm:ps-5 lg:ps-[calc(var(--u)*1.5)]" : "pe-2"}`}>
-                <Icon aria-hidden className="size-8 text-bronze lg:size-[calc(var(--hu)*3.4)]" strokeWidth={1.4} />
+                <Icon aria-hidden className="size-8 text-red-primary lg:size-[calc(var(--hu)*3.4)]" strokeWidth={1.4} />
                 <p className="mt-2 font-display text-lead leading-tight text-ink lg:text-[clamp(1.272rem,1.7vw,1.435rem)]">{p.title}</p>
                 <p className="mt-1.5 text-micro font-medium leading-[1.6] tracking-[0.2em] text-muted uppercase rtl:tracking-normal sm:text-micro">{p.caption}</p>
               </li>
@@ -106,7 +93,7 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
 
         <div className="enter-up mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 lg:mt-auto lg:flex-nowrap lg:gap-x-[calc(var(--u)*2.4)]" style={{ animationDelay: "500ms" }}>
           <Link
-            href={`/${locale}/developments`}
+            href={`/${locale}/developments/rawasin`}
             className={`${buttonClass("red", "md")} shrink-0 whitespace-nowrap lg:min-h-[max(52px,calc(var(--hu)*4.6))] lg:px-[calc(var(--u)*2.2)] lg:text-small`}
           >
             <span>{t.cta}</span>
@@ -124,8 +111,6 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
 
       {/* Image (wrapper only positions the small-screen dome; static on lg) */}
       <div className="relative mt-14 lg:static lg:mt-0">
-        <div aria-hidden className="pointer-events-none absolute -top-8 start-[12%] h-56 w-[62%] rounded-t-full bg-red-primary lg:hidden" />
-
         <div className="enter-mask relative z-20 h-[440px] overflow-hidden rounded-card rounded-ss-[140px] bg-stone shadow-lift sm:h-[540px] lg:absolute lg:start-[calc(var(--u)*41.5)] lg:top-[calc(var(--hu)*11.4)] lg:h-[calc(var(--hu)*56.6)] lg:w-[calc(var(--u)*57.4)] lg:rounded-[calc(var(--hu)*1.5)] lg:rounded-es-[calc(var(--hu)*9.9)] lg:rounded-se-[calc(var(--hu)*7)] lg:rounded-ss-[calc(var(--hu)*20.6)]">
           {slides.map((src, i) => (
             <Image
@@ -136,7 +121,7 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
               fill
               priority={i === 0}
               sizes="(min-width: 1024px) calc(var(--u)*58), calc(var(--u)*100)"
-              className={`object-cover object-[45%_center] transition-opacity duration-700 ease-soft ${i === active ? "kenburns opacity-100" : "opacity-0"}`}
+              className={`object-cover object-[45%_center] transition-opacity duration-1000 ease-soft ${i === active ? "kenburns opacity-100" : "opacity-0"}`}
             />
           ))}
 
@@ -149,6 +134,14 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
               className="flex size-10 items-center justify-center rounded-full border border-ink/15 text-ink transition-colors hover:border-red-primary hover:text-red-primary lg:size-[max(40px,calc(var(--hu)*3.6))]"
             >
               <ArrowLeft aria-hidden className="flip-rtl size-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setPaused((v) => !v)}
+              aria-label={paused ? (locale === "ar" ? "تشغيل العرض" : "Play slideshow") : locale === "ar" ? "إيقاف العرض" : "Pause slideshow"}
+              className="flex size-10 shrink-0 items-center justify-center rounded-full text-ink hover:text-red-primary"
+            >
+              {paused ? <Play aria-hidden className="size-4" /> : <Pause aria-hidden className="size-4" />}
             </button>
             <span dir="ltr" className="text-small font-semibold tracking-wider text-ink" aria-live="polite">
               {pad(active + 1)} <span className="text-ink/35">/ {pad(slides.length)}</span>
@@ -165,16 +158,6 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
         </div>
       </div>
 
-      {/* Red pill over the image's right edge */}
-      <div aria-hidden className="pointer-events-none absolute start-[calc(var(--u)*93.4)] top-[calc(var(--hu)*29.4)] z-30 hidden h-[calc(var(--hu)*21)] w-[calc(var(--u)*5.5)] rounded-e-[calc(var(--hu)*1)] rounded-s-[calc(var(--hu)*3.4)] bg-gradient-to-b from-red-bright to-red-deep lg:block" />
-
-      {/* Vertical badge */}
-      <div className="absolute start-[calc(var(--u)*89.4)] top-[calc(var(--hu)*13.4)] z-30 hidden items-start gap-[calc(var(--u)*1.4)] rounded-lg bg-white/60 py-2 pe-3 ps-3 backdrop-blur-sm lg:flex">
-        <span className="h-[calc(var(--hu)*5)] w-[2px] bg-red-primary" aria-hidden />
-        <ul className="text-micro font-medium leading-[1.8] tracking-[0.2em] text-ink/80 uppercase rtl:tracking-normal">
-          {t.badgeLines?.map((line) => <li key={line}>{line}</li>)}
-        </ul>
-      </div>
     </section>
   );
 }

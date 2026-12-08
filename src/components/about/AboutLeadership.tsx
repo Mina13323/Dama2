@@ -1,51 +1,51 @@
-import Image from "next/image";
 import type { Dictionary } from "@/content";
 import { asset } from "@/content/news";
 import { leadership } from "@/content/site";
-import { Accent } from "../motion/Lines";
 
-/** Chief Executive Officer: arched portrait with the red arch behind it, role and (once approved) name. */
+/**
+ * One row per person: large portrait beside role, name, biography and highlights.
+ * Only supplied material is shown: a person appears once DAMA provides a portrait or a name.
+ */
 export function AboutLeadership({ dict }: { dict: Dictionary }) {
   const t = dict.about.leadership;
-  const ceo = leadership.find((l) => l.role === "ceo");
-  if (!ceo || !ceo.portrait) return null;
+  const locale = dict.locale as "en" | "ar";
+  const people = leadership.filter((l) => l.portrait || l.name);
+  if (!people.length) return null;
 
   return (
-    <section id="leadership" aria-labelledby="leadership-title" className="relative isolate scroll-mt-24 overflow-hidden bg-cream py-section sm:py-section-lg">
-      <div className="mx-auto grid w-full max-w-[1600px] gap-14 px-4 sm:px-8 lg:grid-cols-13 lg:items-center lg:gap-10 lg:px-14">
-        <div data-reveal="card" className="relative mx-auto w-full max-w-[640px] pb-6 order-2 lg:order-1 lg:col-span-5">
-          <div aria-hidden className="pointer-events-none absolute -start-4 bottom-0 h-[58%] w-[34%] rounded-ss-[120px] bg-gradient-to-b from-red-primary to-red-deep sm:-start-8" />
-          <div aria-hidden className="pointer-events-none absolute end-0 top-0 h-[24%] w-[40%] rounded-t-card bg-stone" />
-          <div className="relative ms-6 aspect-[4/5] overflow-hidden rounded-t-full rounded-b-card border-[5px] border-white bg-stone shadow-lift">
-            <Image src={asset(ceo.portrait)} alt={t.imageAlt} fill sizes="(min-width:1024px) 38vw, 90vw" className="object-cover object-[48%_30%]" />
-          </div>
-        </div>
-
-        <div className="order-1 lg:order-2 lg:col-span-8 lg:ps-10">
-          <p className="flex items-center gap-2.5 text-small font-bold tracking-[0.16em] text-red-primary uppercase rtl:tracking-normal">
-            <span aria-hidden className="h-[2px] w-5 bg-red-primary" />
-            {t.eyebrow}
-          </p>
-          <h2 id="leadership-title" className="mt-5 font-display text-[clamp(2rem,3.2vw,2.618rem)] leading-[1.06] text-ink">
-            {t.titleLines.map((line) => (
-              <span key={line} className="block">
-                <Accent text={line} />
-              </span>
-            ))}
-          </h2>
-          <p className="mt-7 max-w-xl text-body leading-[1.8] text-muted">{t.body}</p>
-
-          <div className="mt-10 max-w-md rounded-card border border-white bg-white/85 p-7 shadow-card backdrop-blur-md">
-            <p className="text-small font-bold tracking-[0.16em] text-red-primary uppercase rtl:tracking-normal">{t.roles.ceo}</p>
-            <p className={`mt-3 font-display text-title-lg leading-tight ${ceo.name ? "text-ink" : "text-subtle"}`}>{ceo.name || t.namePending}</p>
-            {ceo.linkedin && (
-              <a href={ceo.linkedin} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-body-sm font-semibold text-ink hover:text-red-primary">
-                {t.linkedin}
-              </a>
+    <section id="leadership" aria-label={people.map((p) => t.roles[p.role]).join(" & ")} className="scroll-mt-24 overflow-hidden bg-cream py-section sm:py-section-lg">
+      <ul className="frame-wide space-y-20">
+        {people.map((p) => (
+          <li key={p.role} className="grid items-center gap-14 md:grid-cols-[5fr_6fr] lg:gap-24">
+            {p.portrait && (
+              <div data-reveal="left" className="relative mx-auto w-full max-w-[480px]">
+                <div aria-hidden className="absolute inset-0 -translate-x-4 translate-y-4 rounded-2xl rounded-tr-[45%] bg-red-primary rtl:translate-x-4 sm:-translate-x-6 sm:translate-y-6 sm:rtl:translate-x-6" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={asset(p.portrait)} alt={p.name || t.roles[p.role]} loading="lazy" className="relative aspect-[4/5] w-full rounded-2xl rounded-tr-[45%] object-cover shadow-xl" />
+              </div>
             )}
-          </div>
-        </div>
-      </div>
+            <div data-reveal="right">
+              <p className="flex items-center gap-3 text-small font-bold uppercase tracking-[0.16em] text-red-primary rtl:tracking-normal">
+                <span aria-hidden className="h-0.5 w-10 bg-red-primary" />
+                {t.eyebrow}
+              </p>
+              <h2 className="mt-4 font-sans text-[clamp(2rem,3.2vw,2.618rem)] font-extrabold uppercase leading-tight text-ink">{p.name || t.roles[p.role]}</h2>
+              {p.name && <p className="mt-2 text-small font-bold uppercase text-muted">{t.roles[p.role]}</p>}
+              {p.bio && <p className="mt-6 max-w-[58ch] text-lg leading-golden text-muted">{p.bio[locale]}</p>}
+              {p.highlights && (
+                <ul className="mt-8 max-w-[58ch] divide-y divide-ink/10 border-y border-ink/10">
+                  {p.highlights[locale].map((h) => (
+                    <li key={h} className="flex items-center gap-4 py-4 text-body-sm font-semibold text-ink">
+                      <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-red-primary/10 text-xs text-red-primary">✓</span>
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

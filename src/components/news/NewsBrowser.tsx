@@ -1,11 +1,8 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useId, useMemo, useState } from "react";
-import { ArrowRight, Clock, Search } from "lucide-react";
+import { ArrowRight, Clock } from "lucide-react";
 import type { Dictionary, Locale } from "@/content";
-import { getNewsCategories, type NewsArticle, type NewsCategory } from "@/content/news";
+import type { NewsArticle } from "@/content/news";
 import { stagger } from "../motion/Lines";
 
 export function NewsBrowser({
@@ -17,88 +14,13 @@ export function NewsBrowser({
   locale: Locale;
   labels: Dictionary["newsPage"];
 }) {
-  const [filter, setFilter] = useState<"all" | NewsCategory>("all");
-  const [query, setQuery] = useState("");
-  const searchId = useId();
-
-  const categories: ("all" | NewsCategory)[] = ["all", ...getNewsCategories()];
-
-  const visible = useMemo(() => {
-    return articles.filter((article) => {
-      const copy = article.copy[locale];
-      const matchesCategory = filter === "all" || article.category === filter;
-      const q = query.trim().toLowerCase();
-      const matchesQuery =
-        !q ||
-        copy.title.toLowerCase().includes(q) ||
-        copy.summary.toLowerCase().includes(q) ||
-        copy.categoryLabel.toLowerCase().includes(q);
-      return matchesCategory && matchesQuery;
-    });
-  }, [articles, filter, query, locale]);
-
-  const featured = useMemo(() => {
-    if (filter !== "all" || query.trim()) return undefined;
-    return articles.find((a) => a.featured) ?? articles[0];
-  }, [articles, filter, query]);
-
-  const gridArticles = useMemo(() => {
-    if (!featured) return visible;
-    return visible.filter((a) => a.slug !== featured.slug);
-  }, [visible, featured]);
+  const featured = articles.find((a) => a.featured) ?? articles[0];
+  const gridArticles = articles.filter((a) => a.slug !== featured?.slug);
 
   return (
     <div className="pb-24 sm:pb-32">
-      {/* Filter and Search Bar */}
-      <div className="frame-wide border-y border-border py-5">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          {/* Categories */}
-          <div
-            role="group"
-            aria-label="Filter stories by category"
-            className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0"
-          >
-            {categories.map((c) => {
-              const active = filter === c;
-              const label = c === "all" ? labels.filterAll : labels.filters[c];
-              return (
-                <button
-                  key={c}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setFilter(c)}
-                  className={`min-h-11 shrink-0 rounded-full border px-5 text-small font-semibold transition-all duration-200 ${
-                    active
-                      ? "border-red-primary bg-red-primary text-white shadow-sm"
-                      : "border-border bg-white text-ink hover:border-red-primary/40 hover:text-red-primary shadow-2xs"
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Search Input */}
-          <div className="relative w-full md:w-72">
-            <label htmlFor={searchId} className="sr-only">
-              {labels.searchPlaceholder}
-            </label>
-            <Search aria-hidden className="absolute start-4 top-1/2 size-4 -translate-y-1/2 text-subtle" />
-            <input
-              id={searchId}
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={labels.searchPlaceholder}
-              className="min-h-11 w-full rounded-full border border-border bg-white ps-10 pe-4 text-small text-ink outline-none transition-all placeholder:text-subtle focus:border-red-primary focus:ring-1 focus:ring-red-primary"
-            />
-          </div>
-        </div>
-      </div>
-
       <div className="frame-wide mt-10 sm:mt-14">
-        {/* Featured Story Banner (when not searching/filtering) */}
+        {/* Featured Story Banner */}
         {featured && (
           <article
             data-reveal="card"
@@ -154,19 +76,12 @@ export function NewsBrowser({
         )}
 
         {/* Stories Grid */}
-        {visible.length === 0 ? (
-          <div className="py-20 text-center">
+        {!featured ? (
+          <div className="py-10 text-center">
             <p className="font-serif text-2xl text-ink">{labels.empty}</p>
-            <button
-              type="button"
-              onClick={() => {
-                setFilter("all");
-                setQuery("");
-              }}
-              className="mt-6 inline-flex min-h-11 items-center rounded-full border border-border bg-white px-6 text-small font-semibold text-ink hover:border-red-primary hover:text-red-primary"
-            >
-              {labels.resetFilters}
-            </button>
+            <Link href={`/${locale}/contact`} className="mt-6 inline-flex min-h-11 items-center rounded-full bg-red-primary px-6 text-small font-semibold text-white hover:bg-red-dark">
+              {locale === "ar" ? "تواصل مع داما" : "Contact DAMA"}
+            </Link>
           </div>
         ) : (
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -232,28 +147,6 @@ export function NewsBrowser({
           </div>
         )}
 
-        {/* Press Office Box in Signature Deep Charcoal with Red Button */}
-        <div data-reveal="up" className="mt-16 sm:mt-24 rounded-card bg-gradient-to-br from-red-bright to-red-deep p-8 sm:p-12 text-white shadow-red-lift sm:rounded-panel lg:flex lg:items-center lg:justify-between lg:gap-8">
-          <div className="max-w-xl">
-            <div className="flex items-center gap-3">
-              <span className="h-[2px] w-4 rounded-full bg-red-primary" aria-hidden />
-              <p className="text-micro font-semibold tracking-[0.24em] text-white/80 uppercase rtl:tracking-normal">
-                {labels.pressBox.eyebrow}
-              </p>
-            </div>
-            <h2 className="mt-3 font-serif text-[clamp(1.825rem,2.6vw,2.322rem)] font-normal text-white">{labels.pressBox.title}</h2>
-            <p className="mt-3 text-body-sm leading-golden text-white/70">{labels.pressBox.body}</p>
-          </div>
-          <div className="mt-6 lg:mt-0 shrink-0">
-            <Link
-              href={`/${locale}/contact`}
-              className="inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-7 text-small font-semibold text-red-primary shadow-sm transition-colors hover:bg-red-soft"
-            >
-              {labels.pressBox.cta}
-              <ArrowRight aria-hidden className="flip-rtl size-4" />
-            </Link>
-          </div>
-        </div>
       </div>
     </div>
   );

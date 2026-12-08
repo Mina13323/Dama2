@@ -94,7 +94,7 @@ export function rawasinHubBlocks(l: Locale): BlockSet {
   return {
     positioning: {
       kind: "split", id: "positioning", eyebrow: t("Rawasin", "رواسين"), lines: [t("Solid by Name,", "ثابت زي اسمه،"), t("*Timeless by Nature*", "*وأصيل زي روحه*")],
-      body: t("Rawasin is a mixed-use development bringing homes, services and shopping together, so everyday needs are close to home. It has two branches, a residential compound and Rawasin Mall, which complete each other within one community.", "رواسين مشروع متعدد الاستخدامات يجمع السكن والخدمات والتسوق، لتبقى احتياجات اليوم قريبة من البيت. وله فرعان، كمبوند سكني ورواسين مول، يكمل كل منهما الآخر داخل مجتمع واحد."),
+      body: t("Rawasin is a mixed-use development bringing homes, services and shopping together, so everyday needs are close to home. A residential compound and Rawasin Mall complete each other within one community.", "رواسين مشروع متعدد الاستخدامات يجمع السكن والخدمات والتسوق، لتبقى احتياجات اليوم قريبة من البيت. ويكمل الكمبوند السكني ورواسين مول كل منهما الآخر داخل مجتمع واحد."),
       points: [
         t("Homes arranged around planted courtyards", "بيوت موزعة حول أفنية مزروعة"),
         t("Façades of Hashemi stone, shaped by light and shadow", "واجهات من الحجر الهاشمي تشكّلها الظلال والضوء"),

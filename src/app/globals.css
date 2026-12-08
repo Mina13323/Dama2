@@ -280,7 +280,7 @@ html[lang="ar"] .hero-title {
 
 /* =========================================================
    Reveal system
-   - Elements opt in with data-reveal="up|fade|lines|card|wipe|diag|organic|zoom".
+   - Elements opt in with data-reveal="up|down|left|right|fade|lines|card|wipe|diag|organic|zoom".
    - Stagger with style="--d: <index>" (multiplied by --stagger).
    - Hidden states only apply while <html> has .reveal-on, which an inline
      script adds when JS runs and motion is allowed. If the controller never
@@ -299,6 +299,25 @@ html.reveal-on [data-reveal="up"]:not(.is-in) {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
 }
+html.reveal-on [data-reveal="down"]:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, -32px, 0);
+}
+/* "left" / "right" name the side the element comes from in LTR; RTL mirrors them. */
+html.reveal-on [data-reveal="left"]:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(-48px, 0, 0);
+}
+html.reveal-on [data-reveal="right"]:not(.is-in),
+html.reveal-on[dir="rtl"] [data-reveal="left"]:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(48px, 0, 0);
+}
+html.reveal-on[dir="rtl"] [data-reveal="right"]:not(.is-in) {
+  transform: translate3d(-48px, 0, 0);
+}
+/* Sideways reveals must not widen the page. */
+main { overflow-x: clip; }
 html.reveal-on [data-reveal="fade"]:not(.is-in) {
   opacity: 0;
 }
@@ -389,6 +408,9 @@ html.reveal-on [data-reveal="zoom"]:not(.is-in) {
   from { clip-path: inset(0 0 0 38%); transform: scale(1.06); }
   to { clip-path: inset(0 0 0 0); transform: scale(1); }
 }
+/* Page transition: opacity only, so fixed and sticky descendants are unaffected. */
+.page-enter { animation: enter-fade 600ms var(--ease-out) backwards; }
+@media (prefers-reduced-motion: reduce) { .page-enter { animation: none; } }
 .enter-fade { animation: enter-fade 700ms var(--ease-out) both; }
 .enter-up { animation: enter-up var(--dur-base) var(--ease-out) both; }
 .enter-line { animation: enter-line 850ms var(--ease-out) both; }

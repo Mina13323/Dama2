@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Link from "next/link";
-import { ArrowRight, Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Lines, stagger } from "@/components/motion/Lines";
 import { SectionIntro } from "@/components/ui";
 import { getDictionary, isLocale, locales, type Locale } from "@/content";
-import { contact, contactVerified } from "@/content/site";
+import { officialContact } from "@/content/site";
 import { absoluteUrl, languageAlternates } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -36,7 +35,6 @@ export default async function ContactPage({ params }: { params: Params }) {
   const locale = rawLocale as Locale;
   const dict = getDictionary(locale);
   const t = dict.contactPage;
-  const c = t.cards;
   const ar = locale === "ar";
 
   return (
@@ -50,7 +48,7 @@ export default async function ContactPage({ params }: { params: Params }) {
           <div className="max-w-2xl">
             <div className="enter-up flex items-center gap-3">
               <span className="h-[2px] w-5 rounded-full bg-red-primary" aria-hidden />
-              <p className="text-micro font-medium tracking-[0.28em] text-muted uppercase rtl:tracking-normal">
+              <p className="text-small font-bold tracking-[0.16em] text-red-primary uppercase rtl:tracking-normal">
                 {t.hero.eyebrow}
               </p>
             </div>
@@ -72,50 +70,24 @@ export default async function ContactPage({ params }: { params: Params }) {
       <section className="frame-wide pb-24 sm:pb-32">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-13 lg:gap-12">
           <div className="space-y-6 lg:col-span-5">
-            {contactVerified ? (
-              <>
-                <ContactCard icon={MapPin} title={c.salesLounge.title}>
-                  <p className="mt-1.5 text-body-sm leading-golden text-ink-soft">{c.salesLounge.address}</p>
-                  <p className="mt-2 text-small font-semibold text-red-primary">{c.salesLounge.note}</p>
-                </ContactCard>
-                <ContactCard icon={Phone} title={c.phone.title}>
-                  <a href={`tel:${contact.phone.replace(/\s/g, "")}`} dir="ltr" className="mt-1.5 inline-block text-body-sm font-medium text-ink hover:text-red-primary">
-                    {c.phone.number}
-                  </a>
-                  <p className="mt-2 flex items-center gap-1.5 text-small text-muted"><Clock aria-hidden className="size-3.5 text-red-primary" />{c.phone.hours}</p>
-                </ContactCard>
-                <ContactCard icon={Mail} title={c.email.title}>
-                  <ul className="mt-2 space-y-1.5 text-body-sm">
-                    <li><span className="text-muted">{ar ? "عام: " : "General: "}</span><a href={`mailto:${c.email.general}`} className="font-medium text-ink hover:text-red-primary">{c.email.general}</a></li>
-                    <li><span className="text-muted">{ar ? "المبيعات: " : "Sales: "}</span><a href={`mailto:${c.email.sales}`} className="font-medium text-ink hover:text-red-primary">{c.email.sales}</a></li>
-                  </ul>
-                </ContactCard>
-                <ContactCard icon={MapPin} title={c.map.title}>
-                  <p className="mt-2 text-body-sm leading-golden text-ink-soft">{c.map.landmarks}</p>
-                  <a href={contact.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-red-primary px-6 py-2.5 text-small font-semibold text-white shadow-xs hover:bg-red-dark">
-                    {c.map.viewMap}<ArrowRight aria-hidden className="flip-rtl size-3.5" />
-                  </a>
-                </ContactCard>
-              </>
-            ) : (
-              <div data-reveal="card" style={stagger(1)} className="rounded-card border border-white bg-white/85 backdrop-blur-md p-7 shadow-card sm:p-9">
-                <span className="flex size-11 items-center justify-center rounded-full border border-red-primary/35 bg-red-soft text-red-primary">
-                  <ShieldCheck aria-hidden strokeWidth={1.8} className="size-5" />
-                </span>
-                <h2 className="mt-5 font-display text-2xl text-ink">
-                  {ar ? "بيانات التواصل الرسمية قيد الاعتماد" : "Official contact details pending approval"}
-                </h2>
-                <p className="mt-3 text-body-sm leading-golden text-muted">
-                  {ar
-                    ? "لم تعتمد داما بعد أرقام الهاتف والبريد والعنوان الرسمي. استخدم نموذج الاستفسار للتواصل مع الفريق؛ سيتم نشر القنوات الرسمية فور اعتمادها."
-                    : "DAMA has not yet approved the phone numbers, email addresses or office address. Please use the enquiry form to reach the team; official channels will be published as soon as they are confirmed."}
-                </p>
-                <Link href="#enquiry-form" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-red-primary px-5 text-small font-semibold text-red-primary hover:bg-red-primary hover:text-white">
-                  {ar ? "انتقل إلى النموذج" : "Go to the enquiry form"}
-                  <ArrowRight aria-hidden className="flip-rtl size-4" />
-                </Link>
-              </div>
-            )}
+            {officialContact.offices.map((office) => (
+              <ContactCard key={office.id} icon={MapPin} title={office.label[locale]}>
+                <a href={office.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-red-primary px-6 text-small font-semibold text-white hover:bg-red-dark">
+                  {ar ? "افتح الخريطة" : "Open Map"}
+                  <ArrowRight aria-hidden className="flip-rtl size-3.5" />
+                </a>
+              </ContactCard>
+            ))}
+            <ContactCard icon={Phone} title={ar ? "الهاتف" : "Phone"}>
+              <ul className="mt-2 space-y-1.5 text-body-sm">
+                {[officialContact.hotline, officialContact.phone].map((n) => (
+                  <li key={n}><a href={`tel:${n}`} dir="ltr" className="font-medium text-ink hover:text-red-primary">{n}</a></li>
+                ))}
+              </ul>
+            </ContactCard>
+            <ContactCard icon={Mail} title={ar ? "البريد الإلكتروني" : "Email"}>
+              <a href={`mailto:${officialContact.email}`} dir="ltr" className="mt-2 inline-block text-body-sm font-medium text-ink hover:text-red-primary">{officialContact.email}</a>
+            </ContactCard>
 
             <div className="rounded-card border border-border bg-cream p-6">
               <p className="text-caption font-bold tracking-wider text-red-primary uppercase rtl:tracking-normal">
@@ -137,6 +109,18 @@ export default async function ContactPage({ params }: { params: Params }) {
             </div>
           </div>
         </div>
+      </section>
+      <section aria-labelledby="hq-map-title" className="frame-wide pb-24">
+        <h2 id="hq-map-title" className="font-sans text-[clamp(2rem,3.2vw,2.618rem)] font-extrabold text-ink">
+          {officialContact.offices[1].label[locale]}
+        </h2>
+        <iframe
+          title={officialContact.offices[1].label[locale]}
+          src={`https://www.google.com/maps?q=26.571720,31.695320&z=16&hl=${locale}&output=embed`}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="mt-6 h-[420px] w-full rounded-card border-0 shadow-card"
+        />
       </section>
     </div>
   );

@@ -185,7 +185,7 @@ export function CareersView({
         <div className="max-w-2xl">
           <div className="flex items-center gap-3">
             <span className="h-[2px] w-4 rounded-full bg-red-primary" aria-hidden />
-            <p className="text-micro font-medium tracking-[0.28em] text-muted uppercase rtl:tracking-normal">
+            <p className="text-small font-bold tracking-[0.16em] text-red-primary uppercase rtl:tracking-normal">
               {labels.culture.eyebrow}
             </p>
           </div>
@@ -230,7 +230,7 @@ export function CareersView({
             <div className="max-w-xl">
               <div className="flex items-center gap-3">
                 <span className="h-[2px] w-4 rounded-full bg-red-primary" aria-hidden />
-                <p className="text-micro font-medium tracking-[0.28em] text-muted uppercase rtl:tracking-normal">
+                <p className="text-small font-bold tracking-[0.16em] text-red-primary uppercase rtl:tracking-normal">
                   {labels.positions.eyebrow}
                 </p>
               </div>

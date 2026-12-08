@@ -78,8 +78,8 @@ export const officialContact = {
   phone: "01001445148",
   email: "contact@damadev.com",
   offices: [
-    { id: "cairo", label: { en: "Head Office · Cairo", ar: "المقر الرئيسي · القاهرة" }, mapUrl: "https://www.google.com/maps?q=30.0137319,31.435488&z=17&hl=en" },
-    { id: "sohag", label: { en: "Sohag Office", ar: "مكتب سوهاج" }, mapUrl: "https://maps.app.goo.gl/F6EzswBVSh8d9RMw8?g_st=awb" },
+    { id: "cairo", label: { en: "Cairo Branch", ar: "فرع القاهرة" }, mapUrl: "https://www.google.com/maps?q=30.0137319,31.435488&z=17&hl=en" },
+    { id: "sohag", label: { en: "Headquarters — Sohag", ar: "المقر الرئيسي — سوهاج" }, mapUrl: "https://maps.app.goo.gl/F6EzswBVSh8d9RMw8?g_st=awb" },
   ],
 };
 export const contact = {
@@ -107,10 +107,23 @@ export const social: { label: "Instagram" | "LinkedIn" | "YouTube" | "Facebook";
  * Leadership details. Empty `name`/`portrait` render clearly
  * marked placeholders; `linkedin` is only shown when provided.
  */
-export const leadership: { role: "ceo" | "coCeo"; name: string; portrait: string; linkedin: string }[] = [
-  /** Name is intentionally empty until DAMA supplies the approved spelling and title; the portrait is the supplied photograph. */
-  { role: "ceo", name: "", portrait: "/images/leadership/ceo.webp", linkedin: "" },
-  { role: "coCeo", name: "", portrait: "", linkedin: "" },
+export const leadership: { role: "ceo" | "coo"; name: string; portrait: string; bio?: { en: string; ar: string }; highlights?: { en: string[]; ar: string[] } }[] = [
+  /** Name stays empty until DAMA supplies it. Biography and highlights are draft copy from the site's own text, pending DAMA approval. */
+  {
+    role: "ceo",
+    name: "",
+    portrait: "/images/leadership/ceo.webp",
+    bio: {
+      en: "DAMA is led with a focus on people, place and long-term value. The ambition is to create refined urban communities in Upper Egypt that combine quality, thoughtful design and an authentic Egyptian identity.",
+      ar: "تُدار داما بتركيز على الإنسان والمكان والقيمة طويلة المدى. وطموحها إنشاء مجتمعات عمرانية راقية في صعيد مصر تجمع بين الجودة والتصميم المدروس والهوية المصرية الأصيلة.",
+    },
+    highlights: {
+      en: ["An authentic Egyptian identity in every development", "Services and spaces shaped around real daily needs", "Places made for generations, not just for today"],
+      ar: ["هوية مصرية أصيلة في كل مشروع", "خدمات ومساحات مصممة حول احتياجات الحياة اليومية", "أماكن تُبنى للأجيال لا لليوم فقط"],
+    },
+  },
+  /** Hidden until DAMA supplies the COO's profile (Eng. Mahmoud, from the company profile). */
+  { role: "coo", name: "", portrait: "" },
 ];
 
 /** Verified partners only, with official logo files in /public/partners. */

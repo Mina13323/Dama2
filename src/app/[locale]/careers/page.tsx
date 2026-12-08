@@ -52,7 +52,7 @@ export default async function CareersPage({ params }: { params: Params }) {
           <div className="max-w-2xl">
             <div className="enter-up flex items-center gap-3">
               <span className="h-[2px] w-5 rounded-full bg-red-primary" aria-hidden />
-              <p className="text-micro font-medium tracking-[0.28em] text-muted uppercase rtl:tracking-normal">
+              <p className="text-small font-bold tracking-[0.16em] text-red-primary uppercase rtl:tracking-normal">
                 {t.hero.eyebrow}
               </p>
             </div>

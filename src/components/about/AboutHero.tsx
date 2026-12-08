@@ -56,7 +56,7 @@ export function AboutHero({ dict }: { dict: Dictionary }) {
               const Icon = pillarIcons[i];
               return (
                 <li key={label} className={`px-3 first:ps-2 ${i > 0 ? "border-s border-ink/12 sm:ps-8" : ""}`}>
-                  <Icon aria-hidden className="size-9 text-bronze" strokeWidth={1.2} />
+                  <Icon aria-hidden className="size-9 text-red-primary" strokeWidth={1.2} />
                   <p className="mt-3 text-body-sm font-medium leading-snug text-ink sm:text-body">{label}</p>
                 </li>
               );

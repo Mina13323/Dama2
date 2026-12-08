@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { rawasinProject } from "@/content/projects/rawasin/project";
 import { absoluteUrl, languageAlternates } from "@/lib/seo";
 import { Lines } from "@/components/motion/Lines";
 import { NewsBrowser } from "@/components/news/NewsBrowser";
@@ -37,24 +39,12 @@ export default async function NewsPage({ params }: { params: Params }) {
     <div className="min-h-screen bg-canvas">
       {/* Hero */}
       <section aria-labelledby="news-hero-title" className="relative isolate overflow-hidden bg-canvas pb-16 pt-32 sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-44">
-        {/* Soft atmospheric glow */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-40 start-1/2 -z-10 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-gradient-to-b from-sand/70 via-canvas/60 to-transparent blur-3xl rtl:translate-x-1/2"
-        />
-
-        {/* Decorative red organic arch drop */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-10 end-10 -z-10 h-72 w-52 rounded-t-full rounded-bl-[140px] bg-gradient-to-b from-red-primary to-red-dark opacity-90 hidden lg:block shadow-lg"
-        />
-        {/* Soft stone arch accent */}
-
         <div className="frame-wide">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div className="max-w-2xl">
             <div className="enter-up flex items-center gap-3">
               <span className="h-[2px] w-5 rounded-full bg-red-primary" aria-hidden />
-              <p className="text-micro font-medium tracking-[0.28em] text-muted uppercase rtl:tracking-normal">
+              <p className="text-small font-bold tracking-[0.16em] text-red-primary uppercase rtl:tracking-normal">
                 {t.hero.eyebrow}
               </p>
             </div>
@@ -68,6 +58,10 @@ export default async function NewsPage({ params }: { params: Params }) {
             <p className="enter-up mt-6 max-w-xl text-body font-normal leading-golden text-ink-soft sm:text-lg" style={{ animationDelay: "500ms" }}>
               {t.hero.body}
             </p>
+          </div>
+          <div className="relative aspect-[16/10] overflow-hidden rounded-card shadow-lift">
+            <Image src={rawasinProject.images.overview} alt="" fill priority sizes="(min-width:1024px) 46vw, 100vw" className="object-cover" />
+          </div>
           </div>
         </div>
       </section>

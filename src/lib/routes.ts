@@ -13,7 +13,6 @@ import type { Locale } from "@/content";
 export type PageKey =
   | "home"
   | "about"
-  | "developments"
   | "news"
   | "news-article"
   | "contact"
@@ -26,7 +25,6 @@ type Entry = { path: string; parent?: PageKey; en: string; ar: string };
 export const pages: Record<PageKey, Entry> = {
   home: { path: "", en: "Home", ar: "الرئيسية" },
   about: { path: "/about", parent: "home", en: "About DAMA", ar: "عن داما" },
-  developments: { path: "/developments", parent: "home", en: "Our Developments", ar: "مشروعاتنا" },
   news: { path: "/news", parent: "home", en: "News & Media", ar: "الأخبار والإعلام" },
   "news-article": { path: "/news/[slug]", parent: "news", en: "Article", ar: "مقال" },
   contact: { path: "/contact", parent: "home", en: "Contact", ar: "تواصل معنا" },
@@ -100,14 +98,6 @@ export function linkHref(target: LinkTarget, locale: Locale): string {
   return "key" in target ? href(target.key, locale, target.param) : projectHref(target, locale);
 }
 
-/** Breadcrumbs for a project hub or branch: Home › Our Developments › Project [› Branch]. */
-export function projectCrumbs(locale: Locale, project: { slug: string; name: string }, branch?: { id: string; label: string }): Crumb[] {
-  const base = crumbs("developments", locale);
-  const trail: Crumb[] = [...base.slice(0, -1), { label: base[base.length - 1].label, href: href("developments", locale) }];
-  if (!branch) return [...trail, { label: project.name }];
-  return [...trail, { label: project.name, href: projectHref({ project: project.slug }, locale) }, { label: branch.label }];
-}
-
 /**
  * Serializable project menu, built on the server from the registry
  * (content/projects/menu) and handed to Header and Footer.
@@ -137,7 +127,7 @@ export const footerGroups: {
   {
     id: "company",
     title: { en: "Company", ar: "الشركة" },
-    links: [{ key: "home" }, { key: "about" }, { key: "developments" }, { key: "news" }, { key: "careers" }],
+    links: [{ key: "home" }, { key: "about" }, { key: "news" }, { key: "careers" }],
   },
   {
     id: "contact",

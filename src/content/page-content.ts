@@ -107,7 +107,7 @@ export function aboutBlocks(l: Locale): BlockSet {
       body: t("DAMA brings ambition and vision to turn the cities of Upper Egypt into refined urban centres. Rawasin represents a step change in the idea of refined living in Sohag, where quality and design meet an authentic Egyptian identity.", "تجمع داما بين الطموح والرؤية لتحويل مدن الصعيد إلى مراكز حضرية راقية، من خلال مشاريع مثل رواسين التي تمثل نقلة نوعية في مفهوم السكن الراقي في محافظة سوهاج، حيث الجودة والتصميم والارتباط بالهوية المصرية الأصيلة."),
       points: [t("Residential compound: 7 buildings, 196 homes, 7.5 feddans", "كمبوند سكني: 7 مبانٍ و196 وحدة على 7.5 فدان"), t("Commercial destination: Rawasin Mall, five levels", "وجهة تجارية: رواسين مول على خمسة مستويات")],
       images: [R.facadeCourtyard, B.lobby],
-      link: { key: "developments", label: t("Our developments", "مشروعاتنا") },
+      link: { project: "rawasin", label: t("Explore Rawasin", "استكشف رواسين") },
     },
   };
 }

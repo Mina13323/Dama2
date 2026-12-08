@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Globe, House, Menu, ShoppingBag, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Globe, House, MapPin, Menu, ShoppingBag, X } from "lucide-react";
 import type { Dictionary, Locale } from "@/content";
 import { href, type ProjectMenu } from "@/lib/routes";
 import { Logo } from "./ui";
@@ -27,14 +27,14 @@ export function Header({ dict, locale, menu }: { dict: Dictionary; locale: Local
   const base = `/${locale}`;
   const M = dict.nav.mega;
   const isHome = pathname === base;
-  const overHero = isHome || pathname === `${base}/about` || pathname.startsWith(`${base}/developments`);
+  const overHero = isHome; // other pages open on dark media or need the solid bar
   const solid = scrolled || !overHero || menuOpen;
 
   const inDevelopments = pathname.startsWith(`${base}/developments`);
   const links = [
     { href: href("home", locale), label: dict.nav.home, active: isHome },
     { href: href("about", locale), label: dict.nav.about, active: pathname === href("about", locale) },
-    { href: href("developments", locale), label: dict.nav.projects, active: inDevelopments },
+    { href: featured.href, label: dict.nav.projects, active: inDevelopments },
     { href: href("news", locale), label: dict.nav.news, active: pathname.startsWith(href("news", locale)) },
     { href: href("contact", locale), label: dict.nav.contact, active: pathname === href("contact", locale) },
   ];
@@ -155,63 +155,45 @@ export function Header({ dict, locale, menu }: { dict: Dictionary; locale: Local
                   <ChevronDown aria-hidden className={`size-3.5 transition-transform duration-200 ${menuOpen ? "rotate-180" : ""}`} />
                 </button>
 
-                <div
-                  id={menuId}
-                  hidden={!menuOpen}
-                  className="fixed inset-x-0 top-[56px] z-50 px-4 pt-7 sm:px-8"
-                >
-                  <div className="relative mx-auto w-full max-w-[1240px] overflow-hidden rounded-card border border-border bg-cream px-10 pb-10 pt-8 shadow-lift xl:px-14">
-                    {/* faint lattice in the corner, echoing Rawasin's patterned screens */}
-                    <svg aria-hidden viewBox="0 0 120 80" className="pointer-events-none absolute bottom-0 start-0 h-28 w-auto text-[#E9E4DD] rtl:scale-x-[-1]">
-                      {[0, 1, 2, 3, 4, 5].map((x) => [0, 1, 2].map((y) => (
-                        <path key={`${x}-${y}`} d={`M${x * 20 + (y % 2) * 10} ${80 - y * 18}l10-10 10 10-10 10z`} fill="currentColor" opacity={1 - (x + y) * 0.12} />
-                      )))}
-                    </svg>
-
-                    <div className="flex justify-end">
-                      <Link data-menu-link href={href("developments", locale)} onClick={() => setMenuOpen(false)} className="group inline-flex items-center gap-2 border-b border-border pb-3 ps-16 text-small font-semibold text-ink hover:text-red-primary">
-                        {dict.nav.allProjects}
-                        <ArrowRight aria-hidden className="flip-rtl size-4 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
-                      </Link>
-                    </div>
-
-                    <div className="relative mt-2 grid grid-cols-[1fr_auto_1.5fr_1.15fr] items-center gap-10">
-                      <div>
-                        <p className="flex items-center gap-2 text-caption font-bold tracking-[0.18em] text-red-primary uppercase rtl:tracking-normal">
-                          <span aria-hidden className="h-[2px] w-3 bg-red-primary" />
-                          {M.eyebrow}
-                        </p>
-                        <p className="mt-4 font-display text-[clamp(2rem,3.2vw,2.618rem)] leading-none text-ink">{M.title}</p>
-                        <p className="mt-5 text-body-sm leading-[1.75] text-muted">{M.body}</p>
-                        <Link data-menu-link href={featured?.href ?? href("developments", locale)} onClick={() => setMenuOpen(false)} className={`${buttonClass("red", "sm")} mt-7`}>
-                          {M.cta}
+                <div id={menuId} hidden={!menuOpen} className="fixed inset-x-0 top-[56px] z-50 px-4 pt-5">
+                  {/* Dims and softens the page behind the panel. */}
+                  <div aria-hidden className="pointer-events-none fixed inset-x-0 top-[68px] -z-10 h-screen bg-charcoal/25 backdrop-blur-[3px]" />
+                  <div className="relative mx-auto w-full max-w-[900px]">
+                    <span aria-hidden className="absolute -top-1.5 start-[46%] size-4 rotate-45 bg-cream" />
+                    <div className="relative rounded-card border border-border bg-cream shadow-lift">
+                      <div className="grid grid-cols-2 items-center gap-10 px-10 py-8">
+                        <div>
+                          <p className="flex items-center gap-2 text-caption font-bold tracking-[0.18em] text-red-primary uppercase rtl:tracking-normal">
+                            <span aria-hidden className="h-[2px] w-3 bg-red-primary" />
+                            {M.eyebrow}
+                          </p>
+                          <p className="mt-4 font-display text-[clamp(2rem,3.2vw,2.618rem)] leading-none text-ink">{M.title}</p>
+                          <p className="mt-4 flex items-center gap-1.5 text-caption font-medium text-muted">
+                            <MapPin aria-hidden className="size-3.5 text-red-primary" />
+                            {M.location}
+                          </p>
+                          <p className="mt-3 text-body-sm leading-[1.7] text-ink-soft">{M.body}</p>
+                          <p className="mt-4 flex gap-2 text-caption text-ink">
+                            {([[House, M.residential], [ShoppingBag, M.commercial]] as const).map(([Icon, label]) => (
+                              <span key={label} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1">
+                                <Icon aria-hidden className="size-3.5" strokeWidth={1.6} />
+                                {label}
+                              </span>
+                            ))}
+                          </p>
+                          <Link data-menu-link href={featured.href} onClick={() => setMenuOpen(false)} className={`${buttonClass("red", "sm")} mt-6`}>
+                            {M.cta}
+                            <ArrowRight aria-hidden className="flip-rtl size-4" />
+                          </Link>
+                        </div>
+                        <MenuVideo active={menuOpen} labels={{ play: M.play, pause: M.pause, fullscreen: M.fullscreen }} />
+                      </div>
+                      <div className="flex justify-end border-t border-border px-10 py-4">
+                        {/* Rawasin is the only development and the index page is retired, so this goes to its page. */}
+                        <Link data-menu-link href={featured.href} onClick={() => setMenuOpen(false)} className="group inline-flex items-center gap-2 text-small font-semibold text-red-primary hover:text-red-dark">
+                          {dict.nav.allProjects}
                           <ArrowRight aria-hidden className="flip-rtl size-4 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
                         </Link>
-                      </div>
-
-                      <span aria-hidden className="h-full min-h-56 w-px bg-ink/10" />
-
-                      <MenuVideo active={menuOpen} labels={{ play: M.play, pause: M.pause, fullscreen: M.fullscreen }} />
-
-                      <div>
-                        <p className="text-caption font-bold tracking-[0.18em] text-red-primary uppercase rtl:tracking-normal">{M.tag}</p>
-                        <p className="mt-3 font-display text-[clamp(1.435rem,2.1vw,1.825rem)] leading-tight text-ink">{M.headline}</p>
-                        <p className="mt-4 text-body-sm leading-[1.75] text-muted">{M.description}</p>
-                        <div className="mt-6 flex flex-wrap gap-3">
-                          {(featured?.branches ?? []).map((b) => [b.id, b.category === "residential" ? House : ShoppingBag, b.category === "residential" ? M.residential : M.commercial, b.href] as const).map(([key, Icon, label, to]) => (
-                            <Link
-                              key={key}
-                              data-menu-link
-                              href={to}
-                              onClick={() => setMenuOpen(false)}
-                              aria-current={pathname === to ? "page" : undefined}
-                              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-red-primary/[0.07] px-5 text-body-sm font-medium text-ink transition-colors hover:bg-red-primary hover:text-white aria-[current=page]:bg-red-primary aria-[current=page]:text-white"
-                            >
-                              <Icon aria-hidden className="size-[18px]" strokeWidth={1.6} />
-                              {label}
-                            </Link>
-                          ))}
-                        </div>
                       </div>
                     </div>
                   </div>

@@ -44,7 +44,7 @@ export default function LocalizedNotFound() {
           </Link>
 
           <Link
-            href={`/${locale}/developments`}
+            href={`/${locale}/developments/rawasin`}
             className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-border bg-white px-7 text-small font-semibold text-ink shadow-xs transition-colors hover:border-red-primary hover:text-red-primary"
           >
             <Building2 aria-hidden className="size-4" />

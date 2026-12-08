@@ -1,11 +1,5 @@
 import type { Metadata } from "next";
-import { AboutCta } from "@/components/about/AboutCta";
-import { AboutHero } from "@/components/about/AboutHero";
 import { AboutLeadership } from "@/components/about/AboutLeadership";
-import { AboutStory } from "@/components/about/AboutStory";
-import { AboutWork } from "@/components/about/AboutWork";
-import { PageSections } from "@/components/sections/PageSections";
-import { aboutBlocks, pick } from "@/content/page-content";
 import { Partners } from "@/components/about/Partners";
 import { WhoWeAre } from "@/components/about/WhoWeAre";
 import { VisionMission } from "@/components/about/VisionMission";
@@ -31,19 +25,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 export default async function AboutPage({ params }: { params: Params }) {
-  const locale = (await params).locale as Locale;
-  const dict = getDictionary(locale);
+  const dict = getDictionary((await params).locale as Locale);
   return (
     <>
-      <AboutHero dict={dict} />
       <WhoWeAre dict={dict} />
-      <AboutStory dict={dict} />
       <VisionMission dict={dict} />
       <AboutLeadership dict={dict} />
-      <PageSections locale={locale} blocks={pick(aboutBlocks(locale), ["philosophy"])} />
-      <AboutWork locale={locale} />
       <Partners dict={dict} />
-      <AboutCta dict={dict} />
     </>
   );
 }
