@@ -13,6 +13,10 @@ import { splitInTwo } from "@/lib/text";
  * Slides cross-fade on their own, pause on request and never auto-advance under reduced motion.
  */
 
+const SLIDE_MS = 3000;
+// Cross-fade scales with the interval (40%) so it adapts if SLIDE_MS changes.
+const FADE_MS = Math.round(SLIDE_MS * 0.4);
+
 export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const t = dict.hero;
   const slides = images.heroSlides;
@@ -23,7 +27,7 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const go = (step: number) => setActive((i) => (i + step + slides.length) % slides.length);
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => setActive((i) => (i + 1) % slides.length), 6000);
+    const timer = window.setInterval(() => setActive((i) => (i + 1) % slides.length), SLIDE_MS);
     return () => window.clearInterval(timer);
   }, [paused, active, slides.length]);
   const pad = (n: number) => String(n).padStart(2, "0");
@@ -100,7 +104,8 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
               fill
               priority={i === 0}
               sizes="(min-width: 1024px) calc(var(--u)*58), calc(var(--u)*100)"
-              className={`object-cover object-[45%_center] transition-opacity duration-1000 ease-soft ${i === active ? "kenburns opacity-100" : "opacity-0"}`}
+              style={{ transitionDuration: `${FADE_MS}ms` }}
+              className={`object-cover object-[45%_center] transition-opacity ease-soft ${i === active ? "opacity-100" : "opacity-0"}`}
             />
           ))}
 
