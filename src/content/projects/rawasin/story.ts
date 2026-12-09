@@ -29,7 +29,7 @@ const en: RawasinStory = {
     stats: [
       { value: "30 cm", label: "Hashemi stone walls: two 12 cm layers around a 6 cm air cavity" },
       { value: "10 m+", label: "Minimum distance between buildings" },
-      { value: "196", label: "Homes across 7 residential buildings" },
+      { value: "196", label: "Homes across 6 residential buildings" },
       { value: "7.5", label: "Feddans of planted community" },
     ],
     points: [
@@ -119,7 +119,7 @@ const ar: RawasinStory = {
     stats: [
       { value: "٣٠ سم", label: "حوائط من الحجر الهاشمي: طبقتان بسمك ١٢ سم وبينهما فراغ هوائي ٦ سم" },
       { value: "+١٠ م", label: "أقل مسافة بين المباني" },
-      { value: "١٩٦", label: "وحدة في ٧ مبانٍ سكنية" },
+      { value: "١٩٦", label: "وحدة في ٦ مبانٍ سكنية" },
       { value: "٧٫٥", label: "فدان من المجتمع المزروع" },
     ],
     points: [

@@ -50,8 +50,8 @@ export function RawasinHero({ locale }: { locale: Locale }) {
   };
 
   const figures = ar
-    ? [["7.5 فدان", "مساحة المجتمع"], ["7", "مبانٍ سكنية"], ["196", "وحدة سكنية"], ["5", "نماذج شقق"], ["6,280 م²", "أرض المول"], ["5", "مستويات المول"]]
-    : [["7.5 feddans", "Community area"], ["7", "Residential buildings"], ["196", "Homes"], ["5", "Apartment layouts"], ["6,280 m²", "Mall land area"], ["5", "Mall levels"]];
+    ? [["7.5 فدان", "مساحة المجتمع"], ["6", "مبانٍ سكنية"], ["196", "وحدة سكنية"], ["5", "نماذج شقق"], ["6,280 م²", "أرض المول"], ["5", "مستويات المول"]]
+    : [["7.5 feddans", "Community area"], ["6", "Residential buildings"], ["196", "Homes"], ["5", "Apartment layouts"], ["6,280 m²", "Mall land area"], ["5", "Mall levels"]];
 
   return (
     <section aria-labelledby="rawasin-title">

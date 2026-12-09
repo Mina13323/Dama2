@@ -15,9 +15,9 @@ const NAV: { group: string; items: Item[] }[] = [
   {
     group: "Content",
     items: [
-      { href: "/projects", label: "Projects", icon: Building2, soon: "Phase 2" },
-      { href: "/news", label: "News", icon: Newspaper, soon: "Phase 4" },
-      { href: "/careers", label: "Careers", icon: Briefcase, soon: "Phase 4" },
+      { href: "/projects", label: "Projects", icon: Building2 },
+      { href: "/news", label: "News", icon: Newspaper },
+      { href: "/careers", label: "Careers", icon: Briefcase },
     ],
   },
   {

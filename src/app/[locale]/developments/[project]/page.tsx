@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ProjectSections } from "@/components/projects/ProjectSections";
 import { getDictionary, isLocale, locales, type Locale } from "@/content";
 import { getProject, projects } from "@/content/projects";
+import { degular, lyonArabic } from "@/fonts/rawasin";
 import { pathMetadata } from "@/lib/page-meta";
 
 /** Project hub, e.g. /developments/rawasin. One page per project in the registry. */
@@ -28,12 +29,14 @@ export default async function ProjectHubPage({ params }: { params: Params }) {
   if (!project) notFound();
   const dict = getDictionary(locale);
   return (
-    <ProjectSections
-      project={project}
-      sections={project.hub}
-      locale={locale}
-      dict={dict}
-      nav={false}
-    />
+    <div className={project.slug === "rawasin" ? `rawasin-type ${degular.variable} ${lyonArabic.variable}` : undefined}>
+      <ProjectSections
+        project={project}
+        sections={project.hub}
+        locale={locale}
+        dict={dict}
+        nav={false}
+      />
+    </div>
   );
 }

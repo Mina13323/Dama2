@@ -6,3 +6,5 @@
 *.tsbuildinfo
 next-env.d.ts
 *.local.sql
+uploads/
+prisma/demo.db*

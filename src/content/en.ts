@@ -64,8 +64,8 @@ export const en = {
   statsLabel: "Rawasin at a glance",
   stats: [
     { value: "7.5", label: "FEDDANS\nCOMMUNITY", body: "Rawasin, New Sohag" },
-    { value: "196", label: "HOMES IN\n7 BUILDINGS", body: "Two and three bedrooms" },
-    { value: "5", label: "MALL\nLEVELS", body: "Basement + ground + three typical floors" },
+    { value: "196", label: "HOMES IN\n6 BUILDINGS", body: "Two and three bedrooms" },
+    { value: "5", label: "MALL\nLEVELS", body: "Basement + G + three typical floors" },
     { value: "6,280", label: "MALL LAND\nAREA · M²", body: "123 m frontage" },
   ],
   story: {

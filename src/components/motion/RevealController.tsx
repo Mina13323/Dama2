@@ -30,7 +30,8 @@ function reveal(el: HTMLElement, tries = 0) {
 
 /**
  * Boots the CSS reveal system: observes every [data-reveal] element and adds
- * `.is-in` once it enters the viewport (one-shot, no re-renders). Elements
+ * `.is-in` once it enters the viewport and removes it as it leaves, so it fades
+ * out again (no re-renders). Masked image frames reveal once only. Elements
  * added later (e.g. after filtering a list) are picked up automatically.
  */
 export function RevealController() {
@@ -55,16 +56,26 @@ export function RevealController() {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           watched.get(entry.target)?.forEach((el) => reveal(el));
-          watched.delete(entry.target);
-          io.unobserve(entry.target);
         }
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.05 },
+      { rootMargin: "-130px 0px -8% 0px", threshold: 0 },
+    );
+    // Wider than the reveal area: the gap exceeds the reveal offsets, so edges cannot flicker.
+    const out = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) continue;
+          watched.get(entry.target)?.forEach((el) => {
+            if (!maskedTypes.has(el.dataset.reveal ?? "")) el.classList.remove("is-in");
+          });
+        }
+      },
+      { rootMargin: "-64px 0px -2% 0px", threshold: 0 },
     );
 
     const track = (scope: ParentNode) => {
-      const found = Array.from(scope.querySelectorAll<HTMLElement>(SELECTOR));
-      if (scope instanceof HTMLElement && scope.matches(SELECTOR)) found.unshift(scope);
+      const found = Array.from(scope.querySelectorAll<HTMLElement>("[data-reveal]"));
+      if (scope instanceof HTMLElement && scope.matches("[data-reveal]")) found.unshift(scope);
       for (const el of found) {
         // Watch the unclipped parent of masked frames instead of the frame itself.
         const key = maskedTypes.has(el.dataset.reveal ?? "") && el.parentElement ? el.parentElement : el;
@@ -74,6 +85,7 @@ export function RevealController() {
         } else {
           watched.set(key, [el]);
           io.observe(key);
+          out.observe(key);
         }
       }
     };
@@ -87,6 +99,7 @@ export function RevealController() {
     return () => {
       mo.disconnect();
       io.disconnect();
+      out.disconnect();
     };
   }, [pathname]);
 

@@ -9,10 +9,10 @@ export const metadata: Metadata = { title: "Dashboard" };
 
 const ROADMAP = [
   { phase: "Phase 1", title: "Access", body: "Sign-in, roles, invitations and the activity log.", done: true },
-  { phase: "Phase 2", title: "Projects", body: "Project details in English and Arabic, facts, apartment types, images and page chapters.", done: false },
+  { phase: "Phase 2", title: "Projects", body: "Project details in English and Arabic, facts, apartment types, images and page chapters.", done: true },
   { phase: "Phase 3", title: "Publishing", body: "Publish to the client preview and track each website build.", done: false },
-  { phase: "Phase 4", title: "News & careers", body: "News articles and job openings.", done: false },
-  { phase: "Phase 5", title: "Rawasin", body: "Rawasin's content and images imported for editing.", done: false },
+  { phase: "Phase 4", title: "News & careers", body: "News articles and job openings.", done: true },
+  { phase: "Phase 5", title: "Rawasin", body: "Rawasin's text, structure, films and images imported for editing.", done: true },
   { phase: "Phase 6", title: "Go live", body: "Publishing to the live site on Hostinger.", done: false },
 ];
 
@@ -23,7 +23,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <PageTitle eyebrow="DAMA CMS" title={`Welcome, ${user.name.split(" ")[0]}`} description="Manage DAMA's projects, news and careers. Content sections open as each phase is delivered." />
+      <PageTitle eyebrow="DAMA CMS" title={`Welcome, ${user.name.split(" ")[0]}`} description="Manage DAMA's projects, news and careers. Phases 1, 2, 4 and 5 are ready to use." />
       {denied && (
         <div className="mb-6">
           <Notice tone="error">Your role does not have access to that page.</Notice>

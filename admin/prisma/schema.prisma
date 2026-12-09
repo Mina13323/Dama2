@@ -91,3 +91,73 @@ model LoginAttempt {
   @@index([email, createdAt])
   @@index([ip, createdAt])
 }
+
+enum ContentKind {
+  PROJECT
+  NEWS
+  CAREER
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+}
+
+/// One table for projects, news articles and job openings. Text is bilingual (English + Arabic).
+model ContentItem {
+  id         String        @id @default(cuid())
+  kind       ContentKind
+  slug       String        @db.VarChar(120)
+  status     ContentStatus @default(DRAFT)
+  titleEn    String        @db.VarChar(200)
+  titleAr    String        @db.VarChar(200)
+  summaryEn  String        @db.Text
+  summaryAr  String        @db.Text
+  bodyEn     String        @db.Text
+  bodyAr     String        @db.Text
+  /// Project: type (residential…) · News: category · Career: department
+  category   String?       @db.VarChar(80)
+  /// Project and career location
+  location   String?       @db.VarChar(120)
+  /// News: publication date · Career: closing date
+  date       DateTime?
+  /// Career: employment type
+  jobType    String?       @db.VarChar(60)
+  imageUrl   String?       @db.VarChar(500)
+  updatedById String?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  /// Project structure (facts, apartment types, sections�) as JSON; see src/lib/project-doc.ts.
+  doc        ProjectDoc?
+  assets     ProjectAsset[]
+
+  @@unique([kind, slug])
+  @@index([kind, status])
+}
+
+/// Structured content of a project page, stored as one JSON document.
+model ProjectDoc {
+  projectId String      @id
+  project   ContentItem @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  data      String      @db.LongText
+  updatedAt DateTime    @updatedAt
+}
+
+/// An uploaded (or imported) file attached to a named slot of a project, e.g. "gallery:residential".
+model ProjectAsset {
+  id        String      @id @default(cuid())
+  projectId String
+  project   ContentItem @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  slot      String      @db.VarChar(80)
+  path      String      @db.VarChar(500)
+  name      String      @db.VarChar(200)
+  mime      String      @db.VarChar(80)
+  size      Int         @default(0)
+  altEn     String      @default("") @db.VarChar(300)
+  altAr     String      @default("") @db.VarChar(300)
+  sortOrder Int         @default(0)
+  createdAt DateTime    @default(now())
+
+  @@index([projectId, slot])
+}

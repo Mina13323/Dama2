@@ -50,7 +50,7 @@ const video = (id: string, seconds: number): VideoItem => ({
 });
 
 export const rawasinVideos = {
-  residential: video("rawasin-residential", 183),
+  residential: video("rawasin-residential", 157),
   mosque: video("rawasin-mosque", 187),
   mall: video("rawasin-mall", 176),
 };

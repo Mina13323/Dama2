@@ -54,3 +54,19 @@ npm start                     # port 3100, behind the host's HTTPS proxy
 
 Set `DATABASE_URL` and `APP_URL=https://admin.<your-domain>` in the host's environment.
 Serve it over HTTPS only.
+
+## Demo without MySQL
+
+For a client demo the CMS can run on a throw-away SQLite file instead of MySQL:
+
+```bash
+npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.demo.prisma --script > demo.sql
+npx prisma db execute --schema prisma/schema.demo.prisma --file demo.sql
+npx prisma generate --schema prisma/schema.demo.prisma
+ADMIN_PASSWORD=<10+ chars> npx tsx scripts/create-admin.ts --email demo@dama.com --name "Demo Admin"
+npx tsx scripts/seed-demo.ts && npx tsx scripts/seed-rawasin.ts
+npm run dev
+```
+
+`seed-rawasin` imports Rawasin's structure and registers its images and films from the website's
+`/public` folder. Uploads go to `admin/uploads/`. Run `npm run db:generate` to switch back to MySQL.

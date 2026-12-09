@@ -15,3 +15,10 @@ const LABELS: Record<string, string> = {
 };
 
 export const describeAction = (action: string) => LABELS[action] ?? action;
+Object.assign(LABELS, {
+  "content.created": "Created content",
+  "content.updated": "Edited content",
+  "content.published": "Published content",
+  "content.unpublished": "Moved content back to draft",
+  "content.deleted": "Deleted content",
+});

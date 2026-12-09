@@ -6,7 +6,7 @@
     rounded-card …), never raw hex or one-off radii.
   */
   /* Brand red */
-  --color-red-primary: #c51e28; /* buttons, accents, links */
+  --color-red-primary: #d7182a; /* buttons, accents, links */
   --color-red-dark: #9f121a; /* hover / pressed */
   --color-red-bright: #d7232f; /* gradient start */
   --color-red-deep: #a3121b; /* gradient end */
@@ -16,14 +16,14 @@
   --color-red-border: #fca5a5;
 
   /* Text */
-  --color-ink: #14171a; /* headings, primary text */
+  --color-ink: #000000; /* headings, primary text */
   --color-ink-soft: #555e68; /* long-form body copy */
   --color-muted: #687076; /* secondary text */
   --color-subtle: #8c939b; /* labels, captions, footnotes */
 
   /* Grounds: three warm whites, from lightest to deepest */
   --color-canvas: #fbfaf8;
-  --color-cream: #f9f7f4;
+  --color-cream: #f2f2f2;
   --color-sand: #f3eee8;
   --color-card: #ffffff;
   --color-charcoal: #111417; /* dark sections and tiles */
@@ -294,6 +294,11 @@ html.reveal-on [data-reveal] {
     opacity var(--dur-base) var(--ease-out) var(--reveal-delay),
     transform var(--dur-base) var(--ease-out) var(--reveal-delay),
     clip-path var(--dur-image) var(--ease-out) var(--reveal-delay);
+}
+/* Fading out starts at once: stagger applies to the way in only. */
+html.reveal-on [data-reveal]:not(.is-in),
+html.reveal-on [data-reveal="lines"]:not(.is-in) .line-inner {
+  transition-delay: 0s;
 }
 html.reveal-on [data-reveal="up"]:not(.is-in) {
   opacity: 0;
@@ -572,4 +577,20 @@ html.reveal-on [data-reveal]:not(.is-in) .range-bar { scale: 0 1; }
   [dir="rtl"] .clip-row-start {
     clip-path: polygon(0 0, 86% 0, 100% 100%, 0 100%);
   }
+}
+
+/* Rawasin pages use the project's own typefaces; header and footer keep the DAMA ones.
+   Both variable pairs are set: inlined utilities read --font-body/heading, base styles --font-sans/display. */
+.rawasin-type {
+  --font-body: var(--font-degular);
+  --font-heading: var(--font-degular);
+  --font-sans: var(--font-degular), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-degular), ui-sans-serif, sans-serif;
+  font-family: var(--font-sans);
+}
+html[lang="ar"] .rawasin-type {
+  --font-body: var(--font-plex-arabic);
+  --font-heading: var(--font-lyon);
+  --font-sans: var(--font-plex-arabic), ui-sans-serif, sans-serif;
+  --font-display: var(--font-lyon), var(--font-plex-arabic), serif;
 }

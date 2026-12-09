@@ -36,7 +36,7 @@ export function developmentsBlocks(l: Locale): BlockSet {
       body: t("Rawasin is the development DAMA currently presents. It brings a residential community and a commercial destination together in New Sohag.", "رواسين هو المشروع الذي تعرضه داما حاليًا، ويجمع بين مجتمع سكني ووجهة تجارية في سوهاج الجديدة."),
       items: [
         { label: t("Location", "الموقع"), value: t("New Sohag", "سوهاج الجديدة"), note: t("Southern expansion, Upper Egypt", "التوسعات الجنوبية، صعيد مصر") },
-        { label: t("Residential", "السكني"), value: t("196 homes", "196 وحدة"), note: t("In 7 buildings on 7.5 feddans", "في 7 مبانٍ على 7.5 فدان") },
+        { label: t("Residential", "السكني"), value: t("196 homes", "196 وحدة"), note: t("In 6 buildings on 7.5 feddans", "في 6 مبانٍ على 7.5 فدان") },
         { label: t("Commercial", "التجاري"), value: t("5 levels", "5 مستويات"), note: t("Rawasin Mall, 6,280 m² of commercial land", "مول رواسين، على 6,280 م² أرضًا تجارية") },
         { label: t("Community", "المجتمع"), value: t("3 shared places", "3 أماكن مشتركة"), note: t("Mall, mosque and clubhouse within the project", "المول والمسجد والنادي الاجتماعي داخل المشروع") },
       ],
@@ -61,7 +61,7 @@ export function developmentsBlocks(l: Locale): BlockSet {
       items: [
         {
           tag: t("Residential", "سكني"), title: t("Rawasin Compound", "كمبوند رواسين"), image: R.facadeStreet,
-          body: t("Seven residential buildings with 196 homes around planted courtyards. Five apartment layouts of two or three bedrooms, from 127.5 to 236 m².", "سبعة مبانٍ سكنية تضم 196 وحدة حول أفنية مزروعة. خمسة نماذج شقق من غرفتين أو ثلاث غرف بمساحات من 127.5 إلى 236 م²."),
+          body: t("Six residential buildings with 196 homes around planted courtyards. Five apartment layouts of two or three bedrooms, from 127.5 to 236 m².", "ستة مبانٍ سكنية تضم 196 وحدة حول أفنية مزروعة. خمسة نماذج شقق من غرفتين أو ثلاث غرف بمساحات من 127.5 إلى 236 م²."),
           points: [t("Hashemi stone architecture and courtyards", "عمارة الحجر الهاشمي والأفنية"), t("Clubhouse, mosque, nursery and underground parking", "نادٍ اجتماعي ومسجد وحضانة ومواقف تحت الأرض"), t("Smart compound infrastructure", "بنية سمارت كمبوند")],
           link: { ...rawasinLink("residential"), label: t("Residential overview", "نظرة عامة على السكني") },
         },
@@ -105,7 +105,7 @@ export function aboutBlocks(l: Locale): BlockSet {
     work: {
       kind: "split", id: "dama-rawasin", eyebrow: t("Our work", "أعمالنا"), lines: [t("Refined communities in", "مجتمعات راقية في"), t("*Upper Egypt*", "*صعيد مصر*")], tone: "light",
       body: t("DAMA brings ambition and vision to turn the cities of Upper Egypt into refined urban centres. Rawasin represents a step change in the idea of refined living in Sohag, where quality and design meet an authentic Egyptian identity.", "تجمع داما بين الطموح والرؤية لتحويل مدن الصعيد إلى مراكز حضرية راقية، من خلال مشاريع مثل رواسين التي تمثل نقلة نوعية في مفهوم السكن الراقي في محافظة سوهاج، حيث الجودة والتصميم والارتباط بالهوية المصرية الأصيلة."),
-      points: [t("Residential compound: 7 buildings, 196 homes, 7.5 feddans", "كمبوند سكني: 7 مبانٍ و196 وحدة على 7.5 فدان"), t("Commercial destination: Rawasin Mall, five levels", "وجهة تجارية: رواسين مول على خمسة مستويات")],
+      points: [t("Residential compound: 6 buildings, 196 homes, 7.5 feddans", "كمبوند سكني: 6 مبانٍ و196 وحدة على 7.5 فدان"), t("Commercial destination: Rawasin Mall, five levels", "وجهة تجارية: رواسين مول على خمسة مستويات")],
       images: [R.facadeCourtyard, B.lobby],
       link: { project: "rawasin", label: t("Explore Rawasin", "استكشف رواسين") },
     },

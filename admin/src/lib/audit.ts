@@ -15,7 +15,12 @@ export type AuditAction =
   | "user.role_changed"
   | "user.disabled"
   | "user.enabled"
-  | "user.created_cli";
+  | "user.created_cli"
+  | "content.created"
+  | "content.updated"
+  | "content.published"
+  | "content.unpublished"
+  | "content.deleted";
 
 export async function audit(
   action: AuditAction,

@@ -11,8 +11,9 @@ const poster = asset("/images/rawasin/gallery/residential/rawasin-14-facade-cour
 const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 /**
- * Rawasin film inside the mega menu. Nothing downloads until the visitor presses play
- * (preload="none" + poster); it pauses whenever the menu closes.
+ * Rawasin film inside the mega menu. It plays muted and looped while the menu is open
+ * (browsers block autoplay with sound) and pauses when it closes. Nothing downloads before
+ * the menu opens. Under reduced motion it waits for the visitor to press play.
  */
 export function MenuVideo({ active, labels }: { active: boolean; labels: { play: string; pause: string; fullscreen: string } }) {
   const film = rawasinVideos.residential;
@@ -21,7 +22,10 @@ export function MenuVideo({ active, labels }: { active: boolean; labels: { play:
   const [time, setTime] = useState<number | null>(null);
 
   useEffect(() => {
-    if (!active) ref.current?.pause();
+    const v = ref.current;
+    if (!v) return;
+    if (!active) v.pause();
+    else if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(() => {});
   }, [active]);
 
   const toggle = () => {
@@ -34,6 +38,7 @@ export function MenuVideo({ active, labels }: { active: boolean; labels: { play:
   const fullscreen = () => {
     const v = ref.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
     if (!v) return;
+    v.muted = false;
     if (v.requestFullscreen) void v.requestFullscreen();
     else v.webkitEnterFullscreen?.();
     if (v.paused) void v.play();
@@ -49,9 +54,10 @@ export function MenuVideo({ active, labels }: { active: boolean; labels: { play:
         poster={poster}
         preload="none"
         playsInline
+        muted
+        loop
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
         onClick={toggle}
         className="absolute inset-0 size-full cursor-pointer object-cover"

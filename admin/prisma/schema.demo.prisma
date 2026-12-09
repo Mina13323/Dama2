@@ -1,0 +1,163 @@
+// DAMA CMS — phase 1: access (users, roles, sessions, invites, audit log).
+// Content tables (projects, news, careers) arrive in later phases.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./demo.db"
+}
+
+/// ADMIN: users, settings, go live. EDITOR: create, edit, publish to preview. VIEWER: read only.
+enum Role {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String   
+  passwordHash String   
+  role         Role      @default(EDITOR)
+  /// Disabled users cannot sign in; their sessions are revoked on disable.
+  active       Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  sessions     Session[]
+  auditLogs    AuditLog[]
+  invitesSent  Invite[]  @relation("InvitedBy")
+}
+
+/// Only a SHA-256 hash of the session token is stored; the token itself lives in the cookie.
+model Session {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  ip        String? 
+  userAgent String? 
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+/// One-time invitation link. Stored as a hash; valid until accepted, revoked or expired.
+model Invite {
+  id          String    @id @default(cuid())
+  email       String   
+  role        Role
+  tokenHash   String    @unique
+  invitedById String
+  invitedBy   User      @relation("InvitedBy", fields: [invitedById], references: [id])
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([email])
+}
+
+/// Append-only record of who did what and when.
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String  
+  entity    String? 
+  entityId  String? 
+  meta      Json?
+  ip        String? 
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([userId])
+}
+
+/// Sign-in attempts, used to rate-limit by email and by IP.
+model LoginAttempt {
+  id        Int      @id @default(autoincrement())
+  email     String  
+  ip        String  
+  success   Boolean
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+  @@index([ip, createdAt])
+}
+
+enum ContentKind {
+  PROJECT
+  NEWS
+  CAREER
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+}
+
+/// One table for projects, news articles and job openings. Text is bilingual (English + Arabic).
+model ContentItem {
+  id         String        @id @default(cuid())
+  kind       ContentKind
+  slug       String       
+  status     ContentStatus @default(DRAFT)
+  titleEn    String       
+  titleAr    String       
+  summaryEn  String       
+  summaryAr  String       
+  bodyEn     String       
+  bodyAr     String       
+  /// Project: type (residential…) · News: category · Career: department
+  category   String?      
+  /// Project and career location
+  location   String?      
+  /// News: publication date · Career: closing date
+  date       DateTime?
+  /// Career: employment type
+  jobType    String?      
+  imageUrl   String?      
+  updatedById String?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  /// Project structure (facts, apartment types, sections�) as JSON; see src/lib/project-doc.ts.
+  doc        ProjectDoc?
+  assets     ProjectAsset[]
+
+  @@unique([kind, slug])
+  @@index([kind, status])
+}
+
+/// Structured content of a project page, stored as one JSON document.
+model ProjectDoc {
+  projectId String      @id
+  project   ContentItem @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  data      String     
+  updatedAt DateTime    @updatedAt
+}
+
+/// An uploaded (or imported) file attached to a named slot of a project, e.g. "gallery:residential".
+model ProjectAsset {
+  id        String      @id @default(cuid())
+  projectId String
+  project   ContentItem @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  slot      String     
+  path      String     
+  name      String     
+  mime      String     
+  size      Int         @default(0)
+  altEn     String      @default("")
+  altAr     String      @default("")
+  sortOrder Int         @default(0)
+  createdAt DateTime    @default(now())
+
+  @@index([projectId, slot])
+}

@@ -40,7 +40,7 @@ function compoundFigures(l: Locale) {
   const t = tr(l);
   return [
     { label: t("Community area", "مساحة المجتمع"), value: t("7.5 feddans", "7.5 فدان") },
-    { label: t("Residential buildings", "مبانٍ سكنية"), value: "7" },
+    { label: t("Residential buildings", "مبانٍ سكنية"), value: "6" },
     { label: t("Homes", "وحدة سكنية"), value: "196" },
     { label: t("Apartment layouts", "نماذج شقق"), value: "5", note: t("Two and three bedrooms, 127.5 to 236 m²", "غرفتا نوم وثلاث غرف، من 127.5 إلى 236 م²") },
   ];
@@ -115,7 +115,7 @@ export function rawasinHubBlocks(l: Locale): BlockSet {
       kind: "cards", id: "community", eyebrow: t("Within the community", "داخل المجتمع"), lines: [t("Everything in", "كل شيء في"), t("*one place*", "*مكان واحد*")],
       body: t("Rawasin is a mixed-use development: homes, services and shopping together, so daily needs are close to home.", "رواسين مشروع متعدد الاستخدامات يجمع السكن والخدمات والتسوق، لتبقى احتياجات اليوم قريبة من البيت."),
       items: [
-        { title: t("Residential buildings", "المباني السكنية"), body: t("Seven buildings with 196 homes of two or three bedrooms.", "سبعة مبانٍ تضم 196 وحدة من غرفتين أو ثلاث غرف نوم."), link: { ...rawasinLink("residential-apartments"), label: t("Apartments", "الشقق") } },
+        { title: t("Residential buildings", "المباني السكنية"), body: t("Six buildings with 196 homes of two or three bedrooms.", "ستة مبانٍ تضم 196 وحدة من غرفتين أو ثلاث غرف نوم."), link: { ...rawasinLink("residential-apartments"), label: t("Apartments", "الشقق") } },
         { title: t("Rawasin Mall", "رواسين مول"), body: t("Shopping, healthcare, dining and leisure across five levels.", "تسوق ورعاية صحية وطعام وترفيه على خمسة مستويات."), link: { ...rawasinLink("mall"), label: t("Mall overview", "نظرة عامة على المول") } },
         { title: t("Rawasin Mosque", "مسجد رواسين"), body: t("A place for daily prayer close to the homes, in the project's stone architecture.", "مكان للصلاة قريب من البيوت، بلغة الحجر المعمارية للمشروع."), link: { ...rawasinLink("residential-lifestyle"), label: t("Lifestyle & amenities", "نمط الحياة والمرافق") } },
         { title: t("Clubhouse", "النادي الاجتماعي"), body: t("Learning, work, meetings, reading, fitness and dining, with a padel court on the roof.", "تعلّم وعمل واجتماعات وقراءة ولياقة وطعام، مع ملعب بادل على السطح."), link: { ...rawasinLink("residential-lifestyle"), label: t("Lifestyle & amenities", "نمط الحياة والمرافق") } },
@@ -222,8 +222,8 @@ export function architectureBlocks(l: Locale): BlockSet {
         { t: "stat", value: areaStat.value, label: areaStat.label },
         {
           t: "text", span: "wide",
-          title: plain([t("Seven buildings,", "سبعة مبانٍ،"), t("*196 homes*", "*و196 وحدة*")]),
-          body: t("Set across 7.5 feddans, Rawasin is an integrated community of seven residential buildings with 196 homes, in five apartment layouts of two or three bedrooms.", "على مساحة 7.5 فدان، يتشكل رواسين كمجتمع متكامل من 7 مبانٍ سكنية تضم 196 وحدة، بخمسة نماذج شقق من غرفتين أو ثلاث غرف نوم."),
+          title: plain([t("Six buildings,", "ستة مبانٍ،"), t("*196 homes*", "*و196 وحدة*")]),
+          body: t("Set across 7.5 feddans, Rawasin is an integrated community of six residential buildings with 196 homes, in five apartment layouts of two or three bedrooms.", "على مساحة 7.5 فدان، يتشكل رواسين كمجتمع متكامل من 6 مبانٍ سكنية تضم 196 وحدة، بخمسة نماذج شقق من غرفتين أو ثلاث غرف نوم."),
           points: [
             t("Buildings stand at least 10 metres apart", "تفصل بين المباني مسافات لا تقل عن 10 أمتار"),
             t("Wide entrances and lifts connect with the underground parking", "مداخل واسعة ومصاعد متصلة بمواقف السيارات تحت الأرض"),
@@ -322,7 +322,7 @@ export function apartmentsBlocks(l: Locale): BlockSet {
         { t: "stat", value: t("2 or 3", "2 أو 3"), label: t("Bedrooms", "غرف النوم") },
         { t: "image", image: R.facadeRow, span: "big" },
         { t: "stat", value: t("127.5 – 236 m²", "127.5 – 236 م²"), label: t("Area range", "نطاق المساحة"), span: "wide" },
-        { t: "stat", value: "196", label: `${t("Homes in the compound", "وحدة في الكمبوند")} · ${t("In 7 residential buildings", "في 7 مبانٍ سكنية")}`, tone: "dark" },
+        { t: "stat", value: "196", label: `${t("Homes in the compound", "وحدة في الكمبوند")} · ${t("In 6 residential buildings", "في 6 مبانٍ سكنية")}`, tone: "dark" },
         { t: "image", image: B.lobby },
       ],
     },

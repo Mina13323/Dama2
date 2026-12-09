@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/brand";
 import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import type { ButtonHTMLAttributes, ComponentProps, ReactNode } from "react";
@@ -131,32 +132,7 @@ export function Breadcrumbs({
 }
 
 export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
-  const textColor = tone === "dark" ? "text-ink" : "text-white";
-  return (
-    <svg
-      viewBox="0 0 349 90.25"
-      direction="ltr"
-      role="img"
-      aria-label="DAMA Development"
-      className={`h-10 w-auto shrink-0 ${textColor}`}
-    >
-      {/*
-        Mark traced from the brand file: every curve shares one centre, the
-        top-left corner of the base bar (0, 67.5). Outer radius = bar width.
-      */}
-      <path fill="currentColor" d="M22.9 0.08A71.2 71.2 0 0 1 71.2 67.5V90.25H0V67.5H48.4A48.4 48.4 0 0 0 22.9 24.86Z" />
-      <path fill="currentColor" d="M0 19.1A48.4 48.4 0 0 1 22.3 24.54V50H0Z" />
-      {/* Wordmark: DAMA sits on the bar's top line, DEVELOPMENT on its bottom line, both 238 wide. */}
-      <g fill="currentColor" style={{ fontFamily: "var(--font-logo), Montserrat, sans-serif" }}>
-        <text x="111" y="67.5" fontSize="82.3" textLength="238" lengthAdjust="spacing">
-          DAMA
-        </text>
-        <text x="111.5" y="90.25" fontSize="19.1" textLength="236.5" lengthAdjust="spacing">
-          DEVELOPMENT
-        </text>
-      </g>
-    </svg>
-  );
+  return <BrandLogo className={`h-10 w-auto shrink-0 ${tone === "dark" ? "text-ink" : "text-[#f2f2f2]"}`} />;
 }
 
 /**

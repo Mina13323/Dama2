@@ -3,26 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Layers, Leaf, Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import type { Dictionary, Locale } from "@/content";
 import { images } from "@/content/site";
 import { splitInTwo } from "@/lib/text";
-import { buttonClass } from "@/components/ui";
 
 /**
  * Hero. On lg+ the text panel and image are placed in frame units (--u, see globals.css).
  * Slides cross-fade on their own, pause on request and never auto-advance under reduced motion.
  */
-/** Arch glyph (no equivalent in the icon set): the Heritage pillar. */
-function ArchIcon({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <path d="M4 29V15a12 12 0 0 1 24 0v14" />
-      <path d="M10 29V16a6 6 0 0 1 12 0v13" />
-    </svg>
-  );
-}
-const pillarIcons = [ArchIcon, Layers, Leaf];
 
 export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const t = dict.hero;
@@ -80,10 +69,8 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
         <span aria-hidden className="mt-8 block h-[2px] w-14 rounded-full bg-gradient-to-r from-red-primary to-transparent rtl:bg-gradient-to-l lg:mt-[calc(var(--hu)*3)]" />
         <ul className="enter-up mt-6 grid grid-cols-3 lg:mt-[calc(var(--hu)*2.2)]" style={{ animationDelay: "440ms" }}>
           {t.pillars.map((p, i) => {
-            const Icon = pillarIcons[i];
             return (
               <li key={p.title} className={`min-w-0 ${i > 0 ? "border-s border-ink/10 ps-3 sm:ps-5 lg:ps-[calc(var(--u)*1.5)]" : "pe-2"}`}>
-                <Icon aria-hidden className="size-8 text-red-primary lg:size-[calc(var(--hu)*3.4)]" strokeWidth={1.4} />
                 <p className="mt-2 font-display text-lead leading-tight text-ink lg:text-[clamp(1.272rem,1.7vw,1.435rem)]">{p.title}</p>
                 <p className="mt-1.5 text-micro font-medium leading-[1.6] tracking-[0.2em] text-muted uppercase rtl:tracking-normal sm:text-micro">{p.caption}</p>
               </li>
@@ -92,14 +79,6 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
         </ul>
 
         <div className="enter-up mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 lg:mt-auto lg:flex-nowrap lg:gap-x-[calc(var(--u)*2.4)]" style={{ animationDelay: "500ms" }}>
-          <Link
-            href={`/${locale}/developments/rawasin`}
-            className={`${buttonClass("red", "md")} shrink-0 whitespace-nowrap lg:min-h-[max(52px,calc(var(--hu)*4.6))] lg:px-[calc(var(--u)*2.2)] lg:text-small`}
-          >
-            <span>{t.cta}</span>
-            <ArrowRight aria-hidden className="flip-rtl size-4 transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
-          </Link>
-
           <Link href={`/${locale}/about`} className="group inline-flex shrink-0 items-center gap-4 whitespace-nowrap text-small font-semibold text-ink">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-ink/80 transition-colors group-hover:border-red-primary group-hover:text-red-primary">
               <ArrowRight aria-hidden className="flip-rtl size-4" />

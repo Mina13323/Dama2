@@ -72,7 +72,7 @@ export const rawasinProject: ProjectInfo = {
       overview: {
         titleLines: ["Solid by Name,", "*Timeless by Nature*"],
         paragraphs: [
-          "Spanning 7.5 feddans in southern New Sohag, Rawasin brings together 7 residential buildings with 196 thoughtfully planned homes, Rawasin Mall, a serene mosque, and an exclusive clubhouse.",
+          "Spanning 7.5 feddans in southern New Sohag, Rawasin brings together 6 residential buildings with 196 thoughtfully planned homes, Rawasin Mall, a serene mosque, and an exclusive clubhouse.",
           "Designed under the architectural direction of Dar Arafa Architecture (led by architect Walid Arafa), the community is crafted in natural Hashemi stone with planted courtyards that capture light and shadow.",
         ],
       },
@@ -85,7 +85,7 @@ export const rawasinProject: ProjectInfo = {
       facts: [
         { icon: "location", label: "Location", value: "New Sohag, Upper Egypt" },
         { icon: "green", label: "Total Area", value: "7.5 Feddans" },
-        { icon: "units", label: "Buildings & Units", value: "7 Buildings · 196 Homes" },
+        { icon: "units", label: "Buildings & Units", value: "6 Buildings · 196 Homes" },
         { icon: "type", label: "Destination", value: "Rawasin Compound & Mall" },
         { icon: "style", label: "Architecture", value: "Hashemi Stone (Dar Arafa)" },
       ],
@@ -115,7 +115,7 @@ export const rawasinProject: ProjectInfo = {
       overview: {
         titleLines: ["ثابت زي اسمه،", "*وأصيل زي روحه*"],
         paragraphs: [
-          "على مساحة 7.5 فدان في التوسعات الجنوبية بسوهاج الجديدة، يتشكل رواسين كمجتمع سكني متكامل يضم 7 مبانٍ سكنية تحتوي على 196 وحدة، ومول رواسين، ومسجدًا هادئًا، وناديًا اجتماعيًا مميزًا.",
+          "على مساحة 7.5 فدان في التوسعات الجنوبية بسوهاج الجديدة، يتشكل رواسين كمجتمع سكني متكامل يضم 6 مبانٍ سكنية تحتوي على 196 وحدة، ومول رواسين، ومسجدًا هادئًا، وناديًا اجتماعيًا مميزًا.",
           "برؤية معمارية متميزة تحت إشراف دار عرفة للعمارة بقيادة المهندس العالمي وليد عرفة، تتشكل الواجهات من الحجر الهاشمي والأفنية الخضراء التي توفر بيئة سكنية حية ومستدامة.",
         ],
       },
@@ -128,7 +128,7 @@ export const rawasinProject: ProjectInfo = {
       facts: [
         { icon: "location", label: "الموقع", value: "سوهاج الجديدة، صعيد مصر" },
         { icon: "green", label: "المساحة الإجمالية", value: "٧٫٥ فدان" },
-        { icon: "units", label: "المباني والوحدات", value: "٧ مبانٍ · ١٩٦ وحدة سكنية" },
+        { icon: "units", label: "المباني والوحدات", value: "٦ مبانٍ · ١٩٦ وحدة سكنية" },
         { icon: "type", label: "الوجهة", value: "كمبوند ومول رواسين" },
         { icon: "style", label: "الطراز المعماري", value: "حجر هاشمي (دار عرفة)" },
       ],
